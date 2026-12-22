@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from "react";
-import { getProducts } from "../../../api/itemApi";
+import { getProducts } from "@/lib/api";
 import ItemCard from "./ItemCard";
 import SearchIcon from "@/assets/images/icons/ic_search.svg";
 import Link from "next/link";
@@ -55,15 +55,12 @@ function AllItemsSection() {
 
   // 정렬/페이지/개수/검색어가 바뀌면 상품 목록을 다시 요청
   useEffect(() => {
-    getProducts({
-      orderBy,
-      skip: (page - 1) * pageSize,
-      take: pageSize,
-      word: word || undefined,
-    }).then((products) => {
-      setItemList(products.data);
-      setTotalPageNum(Math.ceil(products.count / pageSize));
-    });
+    getProducts({ orderBy, page, pageSize, keyword: word }).then(
+      ({ list, totalCount }) => {
+        setItemList(list);
+        setTotalPageNum(Math.ceil(totalCount / pageSize));
+      }
+    );
   }, [orderBy, page, pageSize, word]);
 
   const onPageChange = (pageNumber) => {

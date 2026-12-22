@@ -1,6 +1,6 @@
 # 판다마켓 (Next.js)
 
-스프린트 미션 7 — React(CRA) 프로젝트를 Next.js(App Router)로 옮기고 자유게시판을 추가했습니다.
+스프린트 미션 7 — [기본 코드](https://github.com/seoyong-lee/codeit-fullstack-panda-market-articles)의 `lib/api.js`·`lib/mock.js` 위에 자유게시판을 구현하고, 기존 React(CRA) 페이지를 Next.js(App Router)로 옮겼습니다.
 
 ## 실행
 
@@ -20,8 +20,8 @@ npm run lint
 | --- | --- |
 | `NEXT_PUBLIC_API_BASE_URL` | 백엔드 주소 (예: `http://localhost:3100`). **비워 두면 목데이터로 동작합니다.** |
 
-목데이터는 `src/api/mock/` 에 있고, 브라우저 localStorage 에 저장되어 새로고침해도 유지됩니다.
-초기화하려면 개발자 도구에서 `localStorage.removeItem('panda-market-mock-db')` 를 실행하세요.
+목 데이터는 `src/lib/mock.js` 에 있고 **서버 메모리**에만 저장됩니다. 개발 서버를 다시 켜면 처음 상태로 돌아갑니다.
+그래서 게시글·댓글의 등록/수정/삭제는 모두 서버 액션(`src/app/(main)/boards/actions.js`)에서 처리합니다.
 
 ## 페이지
 
@@ -30,7 +30,7 @@ npm run lint
 | `/` | 랜딩 페이지 |
 | `/login`, `/signup` | 로그인 / 회원가입 |
 | `/items`, `/registration` | 중고마켓 목록 / 상품 등록 |
-| `/boards` | 자유게시판 목록 (베스트 게시글, 검색, 정렬) |
+| `/boards` | 자유게시판 목록 (베스트 게시글, 검색, 최신순/좋아요순 정렬) |
 | `/boards/new` | 게시글 쓰기 |
 | `/boards/[id]` | 게시글 상세 + 댓글 |
 | `/boards/[id]/edit` | 게시글 수정 |
@@ -42,8 +42,8 @@ src/
   app/          # Next.js 라우트 (주소 = 폴더 이름). (main) 은 헤더 있는 페이지, (auth) 는 헤더 없는 페이지
   views/        # 실제 화면 컴포넌트
   components/   # 여러 화면이 같이 쓰는 컴포넌트
-  api/          # 서버 요청 함수 (+ mock/ 목데이터)
-  utils/, hooks/, styles/, lib/
+  lib/          # api.js(API 함수), mock.js(목 데이터), registry.js(styled-components 설정)
+  utils/, hooks/, styles/
 ```
 
 ## 배포 (Vercel)

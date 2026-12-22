@@ -205,17 +205,7 @@
   text-align: center;
 }
 
-.moreButton {
-  align-self: center;
-  padding: 8px 24px;
-  border: 1px solid #e5e7eb;
-  border-radius: 40px;
-  color: #4b5563;
-}
 
-.moreButton:hover {
-  background-color: #f3f4f6;
-}
 
 .backButton {
   align-self: center;
@@ -234,11 +224,6 @@
   background-color: #1967d6;
 }
 
-.message {
-  padding: 60px 0;
-  text-align: center;
-  color: #9ca3af;
-}
 
 @media (max-width: 767px) {
   .container {

@@ -79,10 +79,6 @@
   outline: 2px solid #3692ff;
 }
 
-.error {
-  color: #f74747;
-  font-size: 14px;
-}
 
 @media (max-width: 767px) {
   .container {

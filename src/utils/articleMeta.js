@@ -1,11 +1,3 @@
-// 백엔드에 없는 값(닉네임, 좋아요 수)은 요구사항대로 프론트엔드에서 임의로 정합니다.
-// 같은 게시글은 새로고침해도 항상 같은 값이 나오도록 id 로 계산합니다.
-const NICKNAMES = ['총명한판다', '똑똑한판다', '귀여운판다', '용감한판다', '행복한판다', '느긋한판다'];
-
-export const getNickname = (id) => NICKNAMES[id % NICKNAMES.length];
-
-export const getLikeCount = (id) => (id * 1237) % 12000;
-
 // 9999 보다 크면 "9999+" 로 줄여서 보여줍니다.
 export const formatLikeCount = (count) => (count > 9999 ? '9999+' : String(count));
 

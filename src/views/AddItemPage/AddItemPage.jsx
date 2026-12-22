@@ -11,7 +11,7 @@ import {
 import styled from "styled-components";
 import InputItem from "../../components/UI/InputItem";
 import TagInput from "../../components/UI/TagInput";
-import { addProduct } from "../../api/itemApi";
+import { postProduct } from "@/lib/api";
 
 const TitleSection = styled(FlexContainer)`
   margin-bottom: 16px;
@@ -96,7 +96,7 @@ function AddItemPage() {
     };
 
     try {
-      const result = await addProduct(productData); // API 호출
+      const result = await postProduct(productData); // API 호출
       console.log("상품 등록 성공:", result);
       router.push(`/items/${result.id}`);
     } catch (error) {

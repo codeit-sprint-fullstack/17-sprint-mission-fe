@@ -5,10 +5,10 @@ import SortIcon from '@/assets/images/icons/ic_sort.svg';
 import useClickOutside from '@/hooks/useClickOutside';
 import styles from './SortDropdown.module.css';
 
-// 정렬 옵션: value 는 백엔드 orderBy 값입니다. ('recent' = 최신순, 빈 값 = 등록된 순서)
+// 정렬 옵션: value 는 API 의 orderBy 값입니다.
 export const SORT_OPTIONS = [
   { value: 'recent', label: '최신순' },
-  { value: '', label: '오래된순' },
+  { value: 'like', label: '좋아요순' },
 ];
 
 export default function SortDropdown({ value, onChange }) {
