@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 const SOCIAL_LINKS = [
   { name: '구글', href: 'https://www.google.com/', icon: '/images/social/ic_google.png' },
@@ -10,7 +10,7 @@ function AuthLayout({ title, children, switchText, switchLinkText, switchTo }) {
     <div className="auth-page">
       <main className="auth">
         <h1 className="sr-only">{title}</h1>
-        <Link to="/" className="auth__logo">
+        <Link href="/" className="auth__logo">
           <img src="/images/logo/panda-market-logo-big.png" alt="판다마켓 홈" />
         </Link>
 
@@ -29,7 +29,7 @@ function AuthLayout({ title, children, switchText, switchLinkText, switchTo }) {
 
         <p className="auth__switch">
           {switchText}
-          <Link to={switchTo}>{switchLinkText}</Link>
+          <Link href={switchTo}>{switchLinkText}</Link>
         </p>
       </main>
     </div>

@@ -1,70 +1,57 @@
-# Getting Started with Create React App
+# 판다마켓 (Next.js)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+스프린트 미션 7 — React(CRA) 프로젝트를 Next.js(App Router)로 옮기고 자유게시판을 추가했습니다.
 
-## Available Scripts
+## 실행
 
-In the project directory, you can run:
+```bash
+npm install
+npm run dev     # 개발 서버: http://localhost:3000
+npm run build   # 배포용 빌드
+npm start       # 빌드한 결과 실행
+npm run lint
+```
 
-### `npm start`
+## 환경 변수
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+`.env.example` 을 복사해 `.env` 를 만듭니다.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| 이름 | 설명 |
+| --- | --- |
+| `NEXT_PUBLIC_API_BASE_URL` | 백엔드 주소 (예: `http://localhost:3100`). **비워 두면 목데이터로 동작합니다.** |
 
-### `npm test`
+목데이터는 `src/api/mock/` 에 있고, 브라우저 localStorage 에 저장되어 새로고침해도 유지됩니다.
+초기화하려면 개발자 도구에서 `localStorage.removeItem('panda-market-mock-db')` 를 실행하세요.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 페이지
 
-### `npm run build`
+| 주소 | 화면 |
+| --- | --- |
+| `/` | 랜딩 페이지 |
+| `/login`, `/signup` | 로그인 / 회원가입 |
+| `/items`, `/registration` | 중고마켓 목록 / 상품 등록 |
+| `/boards` | 자유게시판 목록 (베스트 게시글, 검색, 정렬) |
+| `/boards/new` | 게시글 쓰기 |
+| `/boards/[id]` | 게시글 상세 + 댓글 |
+| `/boards/[id]/edit` | 게시글 수정 |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 폴더 구조
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+src/
+  app/          # Next.js 라우트 (주소 = 폴더 이름). (main) 은 헤더 있는 페이지, (auth) 는 헤더 없는 페이지
+  views/        # 실제 화면 컴포넌트
+  components/   # 여러 화면이 같이 쓰는 컴포넌트
+  api/          # 서버 요청 함수 (+ mock/ 목데이터)
+  utils/, hooks/, styles/, lib/
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 배포 (Vercel)
 
-### `npm run eject`
+1. GitHub 에 push 합니다.
+2. [vercel.com](https://vercel.com) → **Add New Project** → 이 저장소를 고릅니다. (Framework: Next.js 자동 인식)
+3. **Environment Variables** 에 `NEXT_PUBLIC_API_BASE_URL` 을 넣습니다. 비워 두면 목데이터로 배포됩니다.
+4. **Deploy** 를 누릅니다.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+> `NEXT_PUBLIC_` 변수는 빌드할 때 코드에 들어가므로, 값을 바꾸면 다시 배포해야 합니다.
+> 실제 백엔드를 연결하면 백엔드의 CORS 설정에 배포 주소를 추가해야 합니다.

@@ -1,49 +1,50 @@
-import React from "react";
-import Logo from "../../assets/images/logo/logo.svg";
-import { Link, NavLink, useLocation } from "react-router-dom";
-import "./Header.css";
+'use client';
 
-// react-router-dom의 NavLink를 이용하면 활성화된 네비게이션 항목을 하이라이트해줄 수 있어요!
-function getLinkStyle({ isActive }) {
-  return { color: isActive ? "var(--blue)" : undefined };
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import Logo from '@/assets/images/logo/logo.svg';
+import './Header.css';
+
+// 현재 주소가 href 로 시작하면 파란색으로 강조합니다. (react-router 의 NavLink 대신 usePathname 사용)
+function NavItem({ href, isActive, children }) {
+  return (
+    <Link href={href} style={{ color: isActive ? 'var(--blue)' : undefined }}>
+      {children}
+    </Link>
+  );
 }
 
 function Header() {
-  const location = useLocation(); // 현재 경로 정보
+  const pathname = usePathname(); // 현재 경로 정보
 
   return (
     <header className="globalHeader">
       <div className="headerLeft">
-        <Link to="/" className="headerLogo" aria-label="홈으로 이동">
-          <img src={Logo} alt="판다마켓 로고" width="153" />
+        <Link href="/" className="headerLogo" aria-label="홈으로 이동">
+          <img src={Logo.src} alt="판다마켓 로고" width="153" />
         </Link>
 
         <nav>
           <ul>
             <li>
-              <NavLink to="/community" style={getLinkStyle}>
+              <NavItem href="/boards" isActive={pathname.startsWith('/boards')}>
                 자유게시판
-              </NavLink>
+              </NavItem>
             </li>
             <li>
-              {/* React Router v6 이전 버전에서는 NavLink `isActive` prop으로 바로 스타일 정보를 넣어줄 수 있었지만, 최신 버전에서는 className 또는 style을 이용해야 해요 */}
-              {/* /registration 페이지에서도 네이게이션의 '중고마켓' 링크 하이라이트 */}
-              <NavLink
-                to="/items"
-                style={({ isActive }) =>
-                  location.pathname === "/registration" || isActive
-                    ? { color: "var(--blue)" }
-                    : {}
-                }
+              {/* /registration 페이지에서도 '중고마켓' 링크 하이라이트 */}
+              <NavItem
+                href="/items"
+                isActive={pathname.startsWith('/items') || pathname === '/registration'}
               >
                 중고마켓
-              </NavLink>
+              </NavItem>
             </li>
           </ul>
         </nav>
       </div>
 
-      <Link to="/login" className="loginLink button">
+      <Link href="/login" className="loginLink button">
         로그인
       </Link>
     </header>

@@ -1,0 +1,104 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 24px 80px;
+  color: #1f2937;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.submit {
+  padding: 12px 23px;
+  border-radius: 8px;
+  background-color: #3692ff;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.submit:hover:not(:disabled) {
+  background-color: #1967d6;
+}
+
+/* 입력이 다 채워지지 않으면 회색 */
+.submit:disabled {
+  background-color: #9ca3af;
+  cursor: default;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.label {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 16px 24px;
+  border: none;
+  border-radius: 12px;
+  background-color: #f3f4f6;
+  font-size: 16px;
+  font-family: inherit;
+  color: #1f2937;
+}
+
+.field textarea {
+  height: 282px;
+  resize: none;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #9ca3af;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: 2px solid #3692ff;
+}
+
+.error {
+  color: #f74747;
+  font-size: 14px;
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 16px 16px 60px;
+  }
+
+  .label {
+    font-size: 14px;
+  }
+
+  .field input,
+  .field textarea {
+    font-size: 14px;
+  }
+
+  .field textarea {
+    height: 200px;
+  }
+}

@@ -1,48 +1,15 @@
-const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
+// 중고마켓(상품) API
+// USE_MOCK 이면 목데이터(mockDb), 아니면 실제 백엔드에 요청합니다.
+import { USE_MOCK, request, toQuery } from './client';
+import * as mock from './mock/mockDb';
 
-export async function getProducts({ orderBy, page, pageSize, keyword } = {}) {
-  const params = new URLSearchParams();
-
-  if (orderBy) params.append("orderBy", orderBy);
-  if (pageSize) params.append("take", pageSize.toString());
-  if (page) params.append("skip", ((page - 1) * (pageSize || 10)).toString()); // pageSize가 없으면 기본값 10
-  if (keyword) params.append("word", keyword);
-
-  // 쿼리 파라미터 문자열로 변환
-  const query = params.toString();
-  console.log(query); // 디버깅을 위한 쿼리 출력
-
-  try {
-    const response = await fetch(`${API_BASE_URL}/products?${query}`);
-    if (!response.ok) {
-      throw new Error(`HTTP error: ${response.status}`);
-    }
-    const body = await response.json();
-    return body;
-  } catch (error) {
-    console.error("Failed to fetch products:", error);
-    throw error;
-  }
+// 상품 목록: { count, data }. 파라미터 이름은 백엔드와 같은 skip / take / orderBy / word 입니다.
+export function getProducts({ skip = 0, take = 10, orderBy, word } = {}) {
+  if (USE_MOCK) return mock.listProducts({ skip, take, orderBy, word });
+  return request(`/products?${toQuery({ skip, take, orderBy, word })}`);
 }
 
-export async function addProduct(productData) {
-  try {
-    const response = await fetch(`${API_BASE_URL}/products`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(productData),
-    });
-
-    if (!response.ok) {
-      throw new Error(`HTTP error: ${response.status}`);
-    }
-
-    const result = await response.json();
-    return result;
-  } catch (error) {
-    console.error("상품 등록 실패:", error);
-    throw error;
-  }
+export function addProduct(productData) {
+  if (USE_MOCK) return mock.createProduct(productData);
+  return request('/products', { method: 'POST', body: productData });
 }

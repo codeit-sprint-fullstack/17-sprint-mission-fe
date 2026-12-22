@@ -1,6 +1,8 @@
+'use client';
+
 import React from "react";
 import styled from "styled-components";
-import { ReactComponent as CloseIcon } from "../../assets/images/icons/ic_x.svg";
+import CloseIcon from "@/assets/images/icons/ic_x.svg";
 
 const Button = styled.button`
   background-color: ${({ theme }) => theme.colors.gray[0]};
@@ -19,7 +21,7 @@ const Button = styled.button`
 function DeleteButton({ onClick, label }) {
   return (
     <Button aria-label={`${label} 삭제`} onClick={onClick}>
-      <CloseIcon />
+      <img src={CloseIcon.src} alt="" />
     </Button>
   );
 }

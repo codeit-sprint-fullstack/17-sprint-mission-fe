@@ -1,7 +1,9 @@
+'use client';
+
 import React from "react";
 import "./PaginationBar.css";
-import { ReactComponent as LeftArrow } from "../../assets/images/icons/arrow_left.svg";
-import { ReactComponent as RightArrow } from "../../assets/images/icons/arrow_right.svg";
+import LeftArrow from "@/assets/images/icons/arrow_left.svg";
+import RightArrow from "@/assets/images/icons/arrow_right.svg";
 
 const PaginationBar = ({ totalPageNum, activePageNum, onPageChange }) => {
   const maxVisiblePages = 5;
@@ -26,7 +28,7 @@ const PaginationBar = ({ totalPageNum, activePageNum, onPageChange }) => {
         disabled={activePageNum === 1}
         onClick={() => onPageChange(activePageNum - 1)}
       >
-        <LeftArrow />
+        <img src={LeftArrow.src} alt="" />
       </button>
       {pages.map((page) => (
         <button
@@ -44,7 +46,7 @@ const PaginationBar = ({ totalPageNum, activePageNum, onPageChange }) => {
         disabled={activePageNum === totalPageNum}
         onClick={() => onPageChange(activePageNum + 1)}
       >
-        <RightArrow />
+        <img src={RightArrow.src} alt="" />
       </button>
     </div>
   );

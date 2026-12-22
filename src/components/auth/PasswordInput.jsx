@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 
 function PasswordInput({ id, name, placeholder }) {

@@ -1,6 +1,8 @@
+'use client';
+
 import React, { useState } from "react";
 import "./DropdownMenu.css";
-import { ReactComponent as SortIcon } from "../../assets/images/icons/ic_sort.svg";
+import SortIcon from "@/assets/images/icons/ic_sort.svg";
 
 function DropdownMenu({ onSortSelection }) {
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
@@ -12,7 +14,7 @@ function DropdownMenu({ onSortSelection }) {
   return (
     <div className="sortButtonWrapper">
       <button className="sortDropdownTriggerButton" onClick={toggleDropdown}>
-        <SortIcon />
+        <img src={SortIcon.src} alt="" />
       </button>
 
       {isDropdownVisible && (
