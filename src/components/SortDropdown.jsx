@@ -1,0 +1,68 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDownIcon } from './Icons';
+
+export const SORT_OPTIONS = [
+  { value: 'recent', label: '최신 순' },
+  { value: 'like', label: '좋아요 순' },
+];
+
+export default function SortDropdown({ value, onChange }) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef(null);
+  const current = SORT_OPTIONS.find((option) => option.value === value) || SORT_OPTIONS[0];
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const handlePointerDown = (event) => {
+      if (containerRef.current && !containerRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [open]);
+
+  const handleSelect = (nextValue) => {
+    setOpen(false);
+    if (nextValue !== value) onChange(nextValue);
+  };
+
+  return (
+    <div className="sort-control" ref={containerRef}>
+      <button
+        type="button"
+        className="sort-toggle"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((prev) => !prev)}
+      >
+        <span>{current.label}</span>
+        <ChevronDownIcon className="sort-chevron" size={18} />
+      </button>
+      {open && (
+        <ul className="sort-menu" role="listbox" aria-label="정렬 기준">
+          {SORT_OPTIONS.map((option) => (
+            <li key={option.value} role="option" aria-selected={option.value === value}>
+              <button
+                type="button"
+                className="sort-option"
+                onClick={() => handleSelect(option.value)}
+              >
+                {option.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
