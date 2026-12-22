@@ -39,7 +39,7 @@ export function ArticleMeta({ writer, likeCount, createdAt, variant = 'list' }) 
     return (
       <div className="article-meta article-meta-best">
         <span className="meta-left">
-          {writerBlock}
+          <span className="meta-nickname">{getWriterNickname(writer)}</span>
           {likesBlock}
         </span>
         {dateBlock}

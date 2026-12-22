@@ -31,7 +31,7 @@ function SearchForm({ initialKeyword, onSubmit }) {
         type="search"
         value={value}
         onChange={(event) => setValue(event.target.value)}
-        placeholder="검색할 게시글을 입력해주세요"
+        placeholder="검색할 상품을 입력해주세요"
         aria-label="게시글 검색"
       />
     </form>
