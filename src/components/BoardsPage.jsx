@@ -8,7 +8,7 @@ import ArticleCard from './ArticleCard';
 import BestArticleCard from './BestArticleCard';
 import Pagination from './Pagination';
 import SortDropdown from './SortDropdown';
-import { PlusIcon, SearchIcon } from './Icons';
+import { SearchIcon } from './Icons';
 
 const PAGE_SIZE = 10;
 const BEST_PAGE_SIZE = 3;
@@ -31,7 +31,7 @@ function SearchForm({ initialKeyword, onSubmit }) {
         type="search"
         value={value}
         onChange={(event) => setValue(event.target.value)}
-        placeholder="검색할 키워드를 입력해주세요"
+        placeholder="검색할 게시글을 입력해주세요"
         aria-label="게시글 검색"
       />
     </form>
@@ -212,7 +212,6 @@ export default function BoardsPage() {
             게시글
           </h2>
           <Link href="/addboard" className="btn btn-primary write-button">
-            <PlusIcon size={16} />
             글쓰기
           </Link>
         </div>

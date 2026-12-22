@@ -30,7 +30,23 @@ export function formatDate(value) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
-  return `${year}. ${month}. ${day}.`;
+  return `${year}. ${month}. ${day}`;
+}
+
+export function formatRelativeTime(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  const diff = Date.now() - date.getTime();
+  if (diff <= 0) return '방금 전';
+  const minute = 60 * 1000;
+  const hour = 60 * minute;
+  const day = 24 * hour;
+  if (diff < minute) return '방금 전';
+  if (diff < hour) return `${Math.floor(diff / minute)}분 전`;
+  if (diff < day) return `${Math.floor(diff / hour)}시간 전`;
+  if (diff < 7 * day) return `${Math.floor(diff / day)}일 전`;
+  return formatDate(value);
 }
 
 export function getCreatedAt(item) {

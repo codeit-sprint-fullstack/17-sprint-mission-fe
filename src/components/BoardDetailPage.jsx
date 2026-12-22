@@ -26,7 +26,8 @@ import {
 import { useAuthUser } from '@/lib/useAuth';
 import CommentItem from './CommentItem';
 import ImageWithFallback from './ImageWithFallback';
-import { ArrowLeftIcon, HeartIcon } from './Icons';
+import KebabMenu from './KebabMenu';
+import { ArrowLeftIcon, EmptyCommentIcon, HeartIcon } from './Icons';
 
 const COMMENT_LIMIT = 10;
 
@@ -240,45 +241,41 @@ export default function BoardDetailPage() {
 
   return (
     <main className="detail-main">
-      <Link href="/boards" className="back-link" aria-label="게시글 목록으로 돌아가기">
-        <ArrowLeftIcon size={18} />
-        <span>목록으로</span>
-      </Link>
-
       <header className="detail-header">
-        <h1 className="detail-title">{article.title}</h1>
+        <div className="detail-title-row">
+          <h1 className="detail-title">{article.title}</h1>
+          <KebabMenu
+            label="게시글 메뉴"
+            items={[
+              { key: 'edit', label: '수정하기', href: `/boards/${articleId}/edit` },
+              {
+                key: 'delete',
+                label: '삭제하기',
+                danger: true,
+                disabled: deletingArticle,
+                onClick: handleDeleteArticle,
+              },
+            ]}
+          />
+        </div>
         <div className="detail-meta-row">
-          <div className="detail-writer">
-            <ImageWithFallback
-              className="meta-avatar meta-avatar-large"
-              src={resolveAvatarImage(writer && writer.image)}
-              fallback={DEFAULT_AVATAR_IMAGE}
-              alt=""
-              width="40"
-              height="40"
-            />
-            <span className="detail-writer-text">
-              <span className="meta-nickname">{getWriterNickname(writer)}</span>
-              <span className="meta-date">{formatDate(article.createdAt)}</span>
-            </span>
-          </div>
-          <div className="detail-actions">
-            <span className="detail-likes" aria-label={`좋아요 ${getLikeCount(article.likeCount)}개`}>
-              <HeartIcon filled size={16} />
-              <span>{getLikeCount(article.likeCount)}</span>
-            </span>
-            <Link href={`/boards/${articleId}/edit`} className="btn btn-secondary btn-small">
-              수정
-            </Link>
-            <button
-              type="button"
-              className="btn btn-outline btn-small"
-              onClick={handleDeleteArticle}
-              disabled={deletingArticle}
-            >
-              {deletingArticle ? '삭제 중...' : '삭제'}
-            </button>
-          </div>
+          <ImageWithFallback
+            className="meta-avatar meta-avatar-large"
+            src={resolveAvatarImage(writer && writer.image)}
+            fallback={DEFAULT_AVATAR_IMAGE}
+            alt=""
+            width="40"
+            height="40"
+          />
+          <span className="meta-nickname">{getWriterNickname(writer)}</span>
+          <span className="meta-date">{formatDate(article.createdAt)}</span>
+          <span className="detail-meta-divider" aria-hidden="true">
+            |
+          </span>
+          <span className="detail-likes-pill" aria-label={`좋아요 ${getLikeCount(article.likeCount)}개`}>
+            <HeartIcon size={16} />
+            <span>{getLikeCount(article.likeCount)}</span>
+          </span>
         </div>
       </header>
 
@@ -312,8 +309,8 @@ export default function BoardDetailPage() {
       </section>
 
       <section className="comments-section" aria-labelledby="comments-heading">
-        <h2 id="comments-heading" className="visually-hidden">
-          댓글
+        <h2 id="comments-heading" className="comments-title">
+          댓글달기
         </h2>
 
         <form className="comment-form" onSubmit={handleCreateComment}>
@@ -323,7 +320,7 @@ export default function BoardDetailPage() {
           <textarea
             id="comment-input"
             className="form-input comment-textarea"
-            placeholder="댓글을 입력해주세요"
+            placeholder="댓글을 입력해주세요."
             value={commentInput}
             onChange={(event) => setCommentInput(event.target.value)}
             rows={3}
@@ -370,7 +367,14 @@ export default function BoardDetailPage() {
                 ))}
               </ul>
             ) : commentsError ? null : (
-              <p className="state-message comment-empty">아직 댓글이 없어요.</p>
+              <div className="comment-empty">
+                <EmptyCommentIcon size={76} />
+                <p className="comment-empty-text">
+                  아직 댓글이 없어요,
+                  <br />
+                  지금 댓글을 달아보세요!
+                </p>
+              </div>
             )}
 
             {commentsError && (
@@ -394,6 +398,13 @@ export default function BoardDetailPage() {
           </>
         )}
       </section>
+
+      <div className="detail-footer">
+        <Link href="/boards" className="btn btn-primary detail-back-button">
+          <span>목록으로 돌아가기</span>
+          <ArrowLeftIcon size={18} />
+        </Link>
+      </div>
     </main>
   );
 }

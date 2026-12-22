@@ -67,39 +67,49 @@ export default function EditBoardPage() {
     }
   };
 
+  const notice = !loggedIn ? (
+    <div className="notice-banner" role="status">
+      <p>게시글을 수정하려면 로그인이 필요해요.</p>
+      <Link
+        href={`/login?next=${encodeURIComponent(editPath)}`}
+        className="btn btn-primary btn-small"
+      >
+        로그인하기
+      </Link>
+    </div>
+  ) : null;
+
   return (
     <main className="form-page">
-      <div className="form-page-header">
-        <h1 className="form-page-title">게시글 수정</h1>
-      </div>
-
-      {!loggedIn && (
-        <div className="notice-banner" role="status">
-          <p>게시글을 수정하려면 로그인이 필요해요.</p>
-          <Link
-            href={`/login?next=${encodeURIComponent(editPath)}`}
-            className="btn btn-primary btn-small"
-          >
-            로그인하기
-          </Link>
-        </div>
-      )}
-
       {loading ? (
-        <p className="state-message">게시글을 불러오는 중이에요...</p>
+        <>
+          <div className="form-page-header">
+            <h1 className="form-page-title">게시글 수정</h1>
+          </div>
+          {notice}
+          <p className="state-message">게시글을 불러오는 중이에요...</p>
+        </>
       ) : loadError || !article ? (
-        <div className="state-block">
-          <p className="state-message error-message" role="alert">
-            {loadError || '게시글을 찾을 수 없어요.'}
-          </p>
-          <Link href="/boards" className="btn btn-secondary">
-            목록으로 돌아가기
-          </Link>
-        </div>
+        <>
+          <div className="form-page-header">
+            <h1 className="form-page-title">게시글 수정</h1>
+          </div>
+          {notice}
+          <div className="state-block">
+            <p className="state-message error-message" role="alert">
+              {loadError || '게시글을 찾을 수 없어요.'}
+            </p>
+            <Link href="/boards" className="btn btn-secondary">
+              목록으로 돌아가기
+            </Link>
+          </div>
+        </>
       ) : (
         <ArticleForm
           key={article.id}
           mode="edit"
+          heading="게시글 수정"
+          notice={notice}
           initialValues={{ title: article.title || '', content: article.content || '' }}
           onSubmit={handleSubmit}
           submitting={submitting}

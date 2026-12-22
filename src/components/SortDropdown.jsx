@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDownIcon } from './Icons';
+import { ChevronDownIcon, SortIcon } from './Icons';
 
 export const SORT_OPTIONS = [
-  { value: 'recent', label: '최신 순' },
-  { value: 'like', label: '좋아요 순' },
+  { value: 'recent', label: '최신순' },
+  { value: 'like', label: '좋아요순' },
 ];
 
 export default function SortDropdown({ value, onChange }) {
@@ -43,10 +43,12 @@ export default function SortDropdown({ value, onChange }) {
         className="sort-toggle"
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-label={`정렬 기준: ${current.label}`}
         onClick={() => setOpen((prev) => !prev)}
       >
-        <span>{current.label}</span>
+        <span className="sort-label">{current.label}</span>
         <ChevronDownIcon className="sort-chevron" size={18} />
+        <SortIcon className="sort-icon" size={18} />
       </button>
       {open && (
         <ul className="sort-menu" role="listbox" aria-label="정렬 기준">

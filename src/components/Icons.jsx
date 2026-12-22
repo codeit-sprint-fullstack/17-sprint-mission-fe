@@ -148,6 +148,76 @@ export function MedalIcon({ size = 16, className }) {
   );
 }
 
+export function KebabIcon({ size = 20, className }) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="5" r="2" />
+      <circle cx="12" cy="12" r="2" />
+      <circle cx="12" cy="19" r="2" />
+    </svg>
+  );
+}
+
+export function SortIcon({ size = 18, className }) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7 4v16" />
+      <path d="m3.5 7.5 3.5-3.5 3.5 3.5" />
+      <path d="M17 20V4" />
+      <path d="m13.5 16.5 3.5 3.5 3.5-3.5" />
+    </svg>
+  );
+}
+
+export function EmptyCommentIcon({ size = 76, className }) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 76 76"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M8 16a10 10 0 0 1 10-10h40a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H34L20 66V52h-2A10 10 0 0 1 8 42V16Z"
+        fill="#E8F2FF"
+      />
+      <circle cx="27" cy="17" r="6" fill="#1F2937" />
+      <circle cx="49" cy="17" r="6" fill="#1F2937" />
+      <circle cx="38" cy="32" r="16" fill="#FFFFFF" stroke="#CFE2FF" strokeWidth="2" />
+      <ellipse cx="31" cy="30" rx="4.5" ry="5.5" fill="#1F2937" />
+      <ellipse cx="45" cy="30" rx="4.5" ry="5.5" fill="#1F2937" />
+      <circle cx="31.5" cy="29.5" r="1.5" fill="#FFFFFF" />
+      <circle cx="44.5" cy="29.5" r="1.5" fill="#FFFFFF" />
+      <path
+        d="M35 37c1.8 2 4.2 2 6 0"
+        stroke="#1F2937"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export function UserIcon({ size = 20, className }) {
   return (
     <svg

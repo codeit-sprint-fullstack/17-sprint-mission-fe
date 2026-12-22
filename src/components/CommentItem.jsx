@@ -3,11 +3,12 @@
 import { useState } from 'react';
 import {
   DEFAULT_AVATAR_IMAGE,
-  formatDate,
+  formatRelativeTime,
   getWriterNickname,
   resolveAvatarImage,
 } from '@/lib/format';
 import ImageWithFallback from './ImageWithFallback';
+import KebabMenu from './KebabMenu';
 
 export default function CommentItem({ comment, canManage, onUpdate, onDelete }) {
   const [editing, setEditing] = useState(false);
@@ -60,47 +61,22 @@ export default function CommentItem({ comment, canManage, onUpdate, onDelete }) 
     }
   };
 
+  const menuItems = canManage
+    ? [
+        { key: 'edit', label: '수정하기', disabled: deleting, onClick: startEditing },
+        { key: 'delete', label: '삭제하기', danger: true, disabled: deleting, onClick: handleDelete },
+      ]
+    : [];
+
   return (
     <li className="comment-item">
-      <div className="comment-header">
-        <span className="comment-writer">
-          <ImageWithFallback
-            className="meta-avatar"
-            src={resolveAvatarImage(writer && writer.image)}
-            fallback={DEFAULT_AVATAR_IMAGE}
-            alt=""
-            width="32"
-            height="32"
-          />
-          <span className="comment-author">
-            <span className="meta-nickname">{getWriterNickname(writer)}</span>
-            <span className="meta-date">{formatDate(comment?.createdAt)}</span>
-          </span>
-        </span>
-        {canManage && !editing && (
-          <span className="comment-actions">
-            <button type="button" className="text-button" onClick={startEditing} disabled={deleting}>
-              수정
-            </button>
-            <button
-              type="button"
-              className="text-button text-button-danger"
-              onClick={handleDelete}
-              disabled={deleting}
-            >
-              {deleting ? '삭제 중...' : '삭제'}
-            </button>
-          </span>
-        )}
-      </div>
-
       {editing ? (
         <form className="comment-edit-form" onSubmit={handleSave}>
           <textarea
             className="form-input comment-textarea"
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
-            placeholder="댓글을 입력해주세요"
+            placeholder="댓글을 입력해주세요."
             rows={3}
             disabled={saving}
             aria-label="댓글 수정"
@@ -111,17 +87,25 @@ export default function CommentItem({ comment, canManage, onUpdate, onDelete }) 
             </p>
           )}
           <div className="comment-edit-actions">
-            <button type="button" className="btn btn-secondary btn-small" onClick={cancelEditing} disabled={saving}>
+            <button
+              type="button"
+              className="text-button comment-edit-cancel"
+              onClick={cancelEditing}
+              disabled={saving}
+            >
               취소
             </button>
-            <button type="submit" className="btn btn-primary btn-small" disabled={!canSubmit}>
+            <button type="submit" className="btn btn-primary comment-edit-submit" disabled={!canSubmit}>
               {saving ? '저장 중...' : '수정 완료'}
             </button>
           </div>
         </form>
       ) : (
         <>
-          <p className="comment-content">{content}</p>
+          <div className="comment-body-row">
+            <p className="comment-content">{content}</p>
+            <KebabMenu label="댓글 메뉴" items={menuItems} size={18} />
+          </div>
           {error && (
             <p className="form-error error-message" role="alert">
               {error}
@@ -129,6 +113,19 @@ export default function CommentItem({ comment, canManage, onUpdate, onDelete }) 
           )}
         </>
       )}
+
+      <div className="comment-meta">
+        <ImageWithFallback
+          className="meta-avatar comment-avatar"
+          src={resolveAvatarImage(writer && writer.image)}
+          fallback={DEFAULT_AVATAR_IMAGE}
+          alt=""
+          width="32"
+          height="32"
+        />
+        <span className="comment-author-name">{getWriterNickname(writer)}</span>
+        <span className="comment-time">{formatRelativeTime(comment?.createdAt)}</span>
+      </div>
     </li>
   );
 }

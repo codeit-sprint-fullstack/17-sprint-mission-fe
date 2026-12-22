@@ -37,22 +37,25 @@ export default function AddBoardPage() {
     }
   };
 
+  const notice = !loggedIn ? (
+    <div className="notice-banner" role="status">
+      <p>게시글을 등록하려면 로그인이 필요해요.</p>
+      <Link href="/login?next=%2Faddboard" className="btn btn-primary btn-small">
+        로그인하기
+      </Link>
+    </div>
+  ) : null;
+
   return (
     <main className="form-page">
-      <div className="form-page-header">
-        <h1 className="form-page-title">게시글 쓰기</h1>
-      </div>
-
-      {!loggedIn && (
-        <div className="notice-banner" role="status">
-          <p>게시글을 등록하려면 로그인이 필요해요.</p>
-          <Link href="/login?next=%2Faddboard" className="btn btn-primary btn-small">
-            로그인하기
-          </Link>
-        </div>
-      )}
-
-      <ArticleForm mode="create" onSubmit={handleSubmit} submitting={submitting} error={error} />
+      <ArticleForm
+        mode="create"
+        heading="게시글 쓰기"
+        notice={notice}
+        onSubmit={handleSubmit}
+        submitting={submitting}
+        error={error}
+      />
     </main>
   );
 }

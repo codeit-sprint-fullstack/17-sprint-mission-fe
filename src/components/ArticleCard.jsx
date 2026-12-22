@@ -11,25 +11,49 @@ import {
 import ImageWithFallback from './ImageWithFallback';
 import { HeartIcon } from './Icons';
 
-export function ArticleMeta({ writer, likeCount, createdAt }) {
+export function ArticleMeta({ writer, likeCount, createdAt, variant = 'list' }) {
+  const writerBlock = (
+    <span className="meta-writer">
+      <ImageWithFallback
+        className="meta-avatar"
+        src={resolveAvatarImage(writer && writer.image)}
+        fallback={DEFAULT_AVATAR_IMAGE}
+        alt=""
+        width="24"
+        height="24"
+      />
+      <span className="meta-nickname">{getWriterNickname(writer)}</span>
+    </span>
+  );
+
+  const dateBlock = <span className="meta-date">{formatDate(createdAt)}</span>;
+
+  const likesBlock = (
+    <span className="meta-likes" aria-label={`좋아요 ${getLikeCount(likeCount)}개`}>
+      <HeartIcon size={14} />
+      <span>{getLikeCount(likeCount)}</span>
+    </span>
+  );
+
+  if (variant === 'best') {
+    return (
+      <div className="article-meta article-meta-best">
+        <span className="meta-left">
+          {writerBlock}
+          {likesBlock}
+        </span>
+        {dateBlock}
+      </div>
+    );
+  }
+
   return (
     <div className="article-meta">
-      <span className="meta-writer">
-        <ImageWithFallback
-          className="meta-avatar"
-          src={resolveAvatarImage(writer && writer.image)}
-          fallback={DEFAULT_AVATAR_IMAGE}
-          alt=""
-          width="24"
-          height="24"
-        />
-        <span className="meta-nickname">{getWriterNickname(writer)}</span>
+      <span className="meta-left">
+        {writerBlock}
+        {dateBlock}
       </span>
-      <span className="meta-date">{formatDate(createdAt)}</span>
-      <span className="meta-likes" aria-label={`좋아요 ${getLikeCount(likeCount)}개`}>
-        <HeartIcon filled size={14} />
-        <span>{getLikeCount(likeCount)}</span>
-      </span>
+      {likesBlock}
     </div>
   );
 }

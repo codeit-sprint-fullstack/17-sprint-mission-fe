@@ -22,6 +22,7 @@ export default function Header() {
         <div className="header-start">
           <Link href="/boards" className="brand" aria-label="판다마켓 홈">
             <ImageWithFallback
+              className="brand-logo"
               src="/images/logo.svg"
               fallback="/images/logo.svg"
               alt="판다마켓 로고"
@@ -39,6 +40,9 @@ export default function Header() {
             >
               자유게시판
             </Link>
+            <span className="primary-nav-item" aria-disabled="true" title="중고마켓은 준비 중이에요">
+              중고마켓
+            </span>
           </nav>
         </div>
         <div className="header-actions">
