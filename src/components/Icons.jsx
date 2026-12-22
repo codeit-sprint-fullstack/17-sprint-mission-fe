@@ -139,11 +139,18 @@ export function MedalIcon({ size = 16, className }) {
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="currentColor"
+      fill="none"
       aria-hidden="true"
     >
-      <path d="M7.2 2.5h9.6l2.7 4.7-3.6 2.1a5.4 5.4 0 1 0-7.8 0L4.5 7.2 7.2 2.5Z" />
-      <circle cx="12" cy="14.5" r="5" />
+      <path d="M8.5 3h7l-1.5 6h-4L8.5 3Z" fill="#E5E7EB" />
+      <circle cx="12" cy="14" r="6.5" fill="#FACC15" />
+      <path
+        d="m9.5 14 1.8 1.8 3.5-3.6"
+        stroke="#fff"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
