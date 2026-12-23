@@ -34,6 +34,7 @@ function CommentForm({ articleId }) {
           id="comment"
           value={content}
           onChange={(e) => setContent(e.target.value)}
+          readOnly={isSubmitting}
           placeholder="댓글을 입력해주세요."
         />
         {error && <p className="comment-error">{error}</p>}

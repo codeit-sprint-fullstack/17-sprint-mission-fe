@@ -1,8 +1,17 @@
-const pad = (n) => String(n).padStart(2, '0')
+// 서버와 브라우저의 시간대가 달라도 같은 날짜가 나오도록 시간대를 고정
+const dateFormatter = new Intl.DateTimeFormat('ko-KR', {
+  timeZone: 'Asia/Seoul',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+})
 
 export function formatDate(value) {
-  const date = new Date(value)
-  return `${date.getFullYear()}. ${pad(date.getMonth() + 1)}. ${pad(date.getDate())}`
+  const { year, month, day } = Object.fromEntries(
+    dateFormatter.formatToParts(new Date(value)).map((p) => [p.type, p.value]),
+  )
+
+  return `${year}. ${month}. ${day}`
 }
 
 const UNITS = [

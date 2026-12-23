@@ -404,3 +404,17 @@
     margin-top: 40px;
   }
 }
+
+/* 댓글 조회 실패 */
+.comment-load-error {
+  text-align: center;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--color-gray-400);
+}
+
+/* 키보드 포커스 표시 */
+.comment-field textarea:focus-visible,
+.comment-edit-input:focus-visible {
+  outline: 2px solid var(--color-primary-100);
+}

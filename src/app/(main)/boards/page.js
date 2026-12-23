@@ -7,15 +7,18 @@ import SortDropdown from '@/components/boards/SortDropdown'
 import '@/components/boards/boards.css'
 
 export default async function BoardsPage({ searchParams }) {
-  const { keyword = '' } = await searchParams
+  const { keyword: rawKeyword } = await searchParams
+  // keyword가 여러 번 들어오면 배열이라 첫 값만 사용
+  const keyword = (Array.isArray(rawKeyword) ? rawKeyword[0] : rawKeyword) ?? ''
+  const word = keyword.trim().toLowerCase()
   const [best, all] = await Promise.all([
     getArticles({ pageSize: 3 }),
-    getArticles({ keyword }),
+    // 서버 keyword는 내용도 검색해서, 검색할 때는 넉넉히(서버 상한 100) 받아 제목으로 거름
+    getArticles({ keyword, pageSize: word ? 100 : 10 }),
   ])
-
-  // 서버 keyword는 내용도 검색하므로 제목 기준으로 다시 거름
-  const word = keyword.trim().toLowerCase()
-  const list = all.list.filter((a) => a.title.toLowerCase().includes(word))
+  const list = all.list
+    .filter((a) => a.title.toLowerCase().includes(word))
+    .slice(0, 10)
 
   return (
     <div className="boards-page">
