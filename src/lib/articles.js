@@ -43,3 +43,9 @@ export function createArticle(values) {
 export function updateArticle(id, values) {
   return sendArticle(`${BASE_URL}/articles/${id}`, 'PATCH', values)
 }
+
+export async function deleteArticle(id) {
+  const res = await fetch(`${BASE_URL}/articles/${id}`, { method: 'DELETE' })
+
+  if (!res.ok) throw new Error('게시글을 삭제하지 못했습니다')
+}
