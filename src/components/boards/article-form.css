@@ -1,0 +1,90 @@
+.article-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 80px;
+}
+
+.article-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.article-form-head h1 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 32px;
+  color: var(--color-gray-800);
+}
+
+.article-form-head button {
+  height: 42px;
+  padding: 0 23px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--color-primary-100);
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 26px;
+  cursor: pointer;
+}
+
+.article-form-head button:disabled {
+  background-color: var(--color-gray-400);
+  color: var(--color-gray-100);
+  cursor: default;
+}
+
+.article-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.article-form-field label {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 26px;
+  color: var(--color-gray-800);
+}
+
+.article-form-field input,
+.article-form-field textarea {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  outline: 0;
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-800);
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.article-form-field input {
+  height: 56px;
+  padding: 0 24px;
+}
+
+.article-form-field textarea {
+  height: 282px;
+  padding: 16px 24px;
+  resize: none;
+}
+
+.article-form-field input::placeholder,
+.article-form-field textarea::placeholder {
+  color: var(--color-gray-400);
+}
+
+.article-form-error {
+  padding-left: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--color-error);
+}
