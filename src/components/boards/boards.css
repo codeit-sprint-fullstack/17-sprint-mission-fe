@@ -11,7 +11,8 @@
   color: var(--color-gray-900);
 }
 
-.boards-page a {
+.best-card,
+.article-item a {
   display: block;
 }
 
@@ -133,7 +134,7 @@
 }
 
 .boards-write-button {
-  display: flex !important;
+  display: flex;
   align-items: center;
   justify-content: center;
   height: 42px;
@@ -236,7 +237,7 @@
 
 .article-item {
   padding-bottom: 24px;
-  border-bottom: 1px solid var(--color-gray-200);
+  box-shadow: inset 0 -1px 0 var(--color-gray-200);
   background-color: #fcfcfc;
 }
 
@@ -288,13 +289,94 @@
 
 /* 태블릿 (1199px 이하) */
 @media (max-width: 1199px) {
+  .boards-page {
+    width: calc(100% - 48px);
+  }
+
+  .best-section {
+    margin-bottom: 24px;
+  }
+
+  .best-list {
+    gap: 16px;
+  }
+
   .best-card-wrap:nth-child(3) {
     display: none;
+  }
+
+  .best-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: auto;
+    padding: 0 24px 16px;
+  }
+
+  .best-badge {
+    position: static;
+    align-self: flex-start;
+  }
+
+  .best-card-body {
+    gap: 40px;
+  }
+
+  .best-card-title {
+    font-size: 18px;
+    line-height: 26px;
+    -webkit-line-clamp: 3;
+  }
+
+  .best-card-info {
+    position: static;
+    margin-top: 24px;
+  }
+
+  .boards-toolbar {
+    gap: 6px;
+    margin-top: 48px;
+  }
+
+  .article-list {
+    margin-top: 40px;
   }
 }
 
 /* 모바일 (743px 이하) */
 @media (max-width: 743px) {
+  .boards-page {
+    width: calc(100% - 32px);
+    padding-top: 16px;
+  }
+
+  .boards-title {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .best-list {
+    margin-top: 16px;
+  }
+
+  .boards-toolbar {
+    gap: 13px;
+    margin-top: 16px;
+  }
+
+  .article-list {
+    margin-top: 16px;
+  }
+
+  .article-item-title {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .article-item-info {
+    height: 24px;
+  }
+
   .best-card-wrap:nth-child(2) {
     display: none;
   }

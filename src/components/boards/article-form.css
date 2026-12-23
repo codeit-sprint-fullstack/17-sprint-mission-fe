@@ -88,3 +88,28 @@
   line-height: 24px;
   color: var(--color-error);
 }
+
+/* 태블릿 (1199px 이하) */
+@media (max-width: 1199px) {
+  .article-form {
+    width: calc(100% - 48px);
+    padding-top: 16px;
+  }
+}
+
+/* 모바일 (743px 이하) */
+@media (max-width: 743px) {
+  .article-form {
+    width: calc(100% - 32px);
+    gap: 16px;
+  }
+
+  .article-form-field label {
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  .article-form-field textarea {
+    height: 200px;
+  }
+}
