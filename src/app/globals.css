@@ -67,12 +67,16 @@ textarea {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   font-family: 'Pretendard', sans-serif;
   color: var(--color-gray-900);
   line-height: 1.5;
 }
 
 main {
+  flex: 1;
   padding-top: 69px;
 }
 
