@@ -1,4 +1,4 @@
-import "../styles/header.css";
+import "@/style/header.css";
 
 import Link from "next/link";
 
@@ -12,12 +12,12 @@ export default function Header() {
             <p className="main-title">판다마켓</p>
           </Link>
 
-          {/* 추후 자유게시판 생성하고 연결할 예정 */}
-          <Link href="/" className={"post-nav"}>
+          <Link href="/posts" className={"post-nav"}>
             자유게시판
           </Link>
 
-          <Link href="/items" className={"market-nav"}>
+          {/* 추후 상품게시판 생성하고 연결할 예정 */}
+          <Link href="/" className={"market-nav"}>
             중고마켓
           </Link>
         </div>

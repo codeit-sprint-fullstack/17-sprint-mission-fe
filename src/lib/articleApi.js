@@ -1,0 +1,36 @@
+const BASE_URL = "http://localhost:4000";
+
+export async function getArticles({
+  page = 1,
+  pageSize = 10,
+  orderBy = "recent",
+  keyword = "",
+} = {}) {
+  const params = new URLSearchParams({
+    page,
+    pageSize,
+    orderBy,
+    keyword,
+  });
+
+  const res = await fetch(`${BASE_URL}/articles?${params}`);
+
+  if (!res.ok) {
+    throw new Error("게시글 조회 실패");
+  }
+
+  const data = await res.json();
+
+  return data;
+}
+
+export async function getArticle() {
+  const res = await fetch(`${BASE_URL}/articles:id`);
+
+  if (!res.ok) {
+    throw new Error("게시글 조회 실패");
+  }
+  const data = await res.json();
+
+  return data;
+}
