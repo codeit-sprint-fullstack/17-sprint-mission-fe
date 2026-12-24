@@ -1,15 +1,42 @@
 "use client";
 
-import { getArticles } from "@/lib/articleApi";
+import { getArticle } from "@/lib/articleApi";
+import { useParams } from "next/navigation";
+import { useState, useEffect } from "react";
+import MoreMenu from "../common/MoreMenu";
 
-export default function PostDetail({data}){
+export default function PostDetail() {
+  const params = useParams();
+  const [post, setPost] = useState(null);
 
-const postDetail = await getArticles()
+  useEffect(() => {
+    async function loadData() {
+      const data = await getArticle(params.id);
+      setPost(data);
+    }
+    loadData();
+  }, [params.id]);
+
+  if (!post) {
+    return <p>로딩 중</p>;
+  }
+
+  const date = new Date(post.createdAt);
 
   return (
-
-    <>
-      <span>{data.title}</span>
-    </>
-  )
+    <section>
+      <div>
+        <h1>{post.title}</h1>
+        <MoreMenu />
+      </div>
+      <div>
+        <p>총명한 판다</p>
+        <p>{date.toLocaleDateString("ko-KR")}</p>
+        <p>❤️9999+</p>
+      </div>
+      <div>
+        <span>{post.content}</span>
+      </div>
+    </section>
+  );
 }

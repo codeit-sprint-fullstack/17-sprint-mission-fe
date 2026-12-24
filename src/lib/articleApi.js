@@ -24,12 +24,28 @@ export async function getArticles({
   return data;
 }
 
-export async function getArticle() {
-  const res = await fetch(`${BASE_URL}/articles:id`);
+export async function getArticle(id) {
+  const res = await fetch(`${BASE_URL}/articles/${id}`);
 
   if (!res.ok) {
     throw new Error("게시글 조회 실패");
   }
+  const data = await res.json();
+
+  return data;
+}
+
+export async function getArticleComments({ postId, cursor, limit = 5 }) {
+  const params = new URLSearchParams({
+    cursor,
+    limit,
+  });
+  const res = await fetch(`${BASE_URL}/articles/${postId}/comments?${params}`);
+
+  if (!res.ok) {
+    throw new Error("댓글 조회 실패");
+  }
+
   const data = await res.json();
 
   return data;

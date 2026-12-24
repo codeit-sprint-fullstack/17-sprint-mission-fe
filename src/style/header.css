@@ -1,6 +1,10 @@
+:root {
+  --header-height: 4.375rem; /*70*/
+}
+
 header {
   background-color: #ffffff;
-  height: 4.375rem;
+  height: var(--header-height);
   position: fixed;
   top: 0;
   left: 0;
