@@ -1,0 +1,405 @@
+.boards-page {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 80px;
+}
+
+.boards-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 32px;
+  color: var(--color-gray-900);
+}
+
+.best-card,
+.article-item a {
+  display: block;
+}
+
+/* 공통 썸네일 */
+.article-thumb {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--color-gray-100);
+  border-radius: 8px;
+  background-color: var(--color-white);
+  overflow: hidden;
+}
+
+.article-thumb img {
+  width: 48px;
+  height: auto;
+}
+
+/* 베스트 게시글 */
+.best-section {
+  margin-bottom: 40px;
+}
+
+.best-list {
+  display: flex;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.best-card-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.best-card {
+  position: relative;
+  height: 169px;
+  padding: 46px 24px 0;
+  border-radius: 8px;
+  background-color: var(--color-gray-50);
+}
+
+.best-badge {
+  position: absolute;
+  top: 0;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 102px;
+  padding: 2px 24px;
+  border-radius: 0 0 16px 16px;
+  background-color: var(--color-primary-100);
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.best-card-body {
+  display: flex;
+  gap: 8px;
+  height: 72px;
+}
+
+.best-card-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 32px;
+  color: var(--color-gray-800);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.best-card-info {
+  position: absolute;
+  right: 24px;
+  bottom: 9px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.best-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-gray-600);
+}
+
+.best-card-like {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-gray-500);
+}
+
+.best-card-date {
+  color: var(--color-gray-400);
+}
+
+/* 게시글 */
+.boards-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.boards-write-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 23px;
+  border-radius: 8px;
+  background-color: var(--color-primary-100);
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.boards-toolbar {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.board-search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px 0 20px;
+  border-radius: 12px;
+  background-color: var(--color-gray-100);
+}
+
+.board-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--color-gray-800);
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.board-search:focus-within {
+  outline: 2px solid var(--color-primary-100);
+}
+
+.board-search input::placeholder {
+  color: var(--color-gray-400);
+}
+
+/* 정렬 드롭다운 */
+.sort-dropdown {
+  position: relative;
+  flex-shrink: 0;
+  width: 130px;
+}
+
+.sort-dropdown-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 42px;
+  padding: 0 20px;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 12px;
+  background-color: var(--color-white);
+  color: var(--color-gray-800);
+  font-size: 16px;
+  line-height: 26px;
+  cursor: pointer;
+}
+
+.sort-dropdown-icon {
+  display: none;
+}
+
+.sort-dropdown-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+  width: 130px;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 12px;
+  background-color: var(--color-white);
+  overflow: hidden;
+}
+
+.sort-dropdown-list button {
+  width: 100%;
+  height: 42px;
+  border: 0;
+  background: none;
+  color: var(--color-gray-800);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* 게시글 목록 */
+.article-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.article-item {
+  padding-bottom: 24px;
+  box-shadow: inset 0 -1px 0 var(--color-gray-200);
+  background-color: #fcfcfc;
+}
+
+.article-item-row {
+  display: flex;
+  gap: 8px;
+}
+
+.article-item-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 32px;
+  color: var(--color-gray-800);
+}
+
+.article-item-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.article-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.article-nickname {
+  color: var(--color-gray-600);
+}
+
+.article-date {
+  color: var(--color-gray-400);
+}
+
+.article-like {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-gray-500);
+  font-size: 16px;
+  line-height: 26px;
+}
+
+/* 태블릿 (1199px 이하) */
+@media (max-width: 1199px) {
+  .boards-page {
+    width: calc(100% - 48px);
+  }
+
+  .best-section {
+    margin-bottom: 24px;
+  }
+
+  .best-list {
+    gap: 16px;
+  }
+
+  .best-card-wrap:nth-child(3) {
+    display: none;
+  }
+
+  .best-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: auto;
+    padding: 0 24px 16px;
+  }
+
+  .best-badge {
+    position: static;
+    align-self: flex-start;
+  }
+
+  .best-card-body {
+    gap: 40px;
+  }
+
+  .best-card-title {
+    font-size: 18px;
+    line-height: 26px;
+    -webkit-line-clamp: 3;
+  }
+
+  .best-card-info {
+    position: static;
+    margin-top: 24px;
+  }
+
+  .boards-toolbar {
+    gap: 6px;
+    margin-top: 48px;
+  }
+
+  .article-list {
+    margin-top: 40px;
+  }
+}
+
+/* 모바일 (743px 이하) */
+@media (max-width: 743px) {
+  .boards-page {
+    width: calc(100% - 32px);
+    padding-top: 16px;
+  }
+
+  .boards-title {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .best-list {
+    margin-top: 16px;
+  }
+
+  .boards-toolbar {
+    gap: 13px;
+    margin-top: 16px;
+  }
+
+  .article-list {
+    margin-top: 16px;
+  }
+
+  .article-item-title {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .article-item-info {
+    height: 24px;
+  }
+
+  .best-card-wrap:nth-child(2) {
+    display: none;
+  }
+
+  .sort-dropdown {
+    width: 42px;
+  }
+
+  .sort-dropdown-button {
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .sort-dropdown-button span,
+  .sort-dropdown-arrow {
+    display: none;
+  }
+
+  .sort-dropdown-icon {
+    display: block;
+  }
+}
