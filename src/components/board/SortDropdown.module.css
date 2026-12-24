@@ -1,0 +1,73 @@
+.wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 130px;
+  height: 42px;
+  padding: 0 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background-color: #fff;
+  font-size: 16px;
+  color: #1f2937;
+}
+
+.arrow {
+  font-size: 12px;
+}
+
+.icon {
+  display: none;
+}
+
+.menu {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  z-index: 10;
+  width: 130px;
+  list-style: none;
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.menu li + li {
+  border-top: 1px solid #e5e7eb;
+}
+
+.menu button {
+  width: 100%;
+  padding: 10px 0;
+  font-size: 16px;
+  color: #1f2937;
+}
+
+.menu button:hover {
+  background-color: #f3f4f6;
+}
+
+/* 모바일: 아이콘 버튼으로 바뀝니다 */
+@media (max-width: 767px) {
+  .trigger {
+    width: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .label,
+  .arrow {
+    display: none;
+  }
+
+  .icon {
+    display: block;
+  }
+}
