@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import MoreMenu from "../common/MoreMenu";
 
 export default function PostDetail() {
+  // 현재 페이지 URL에서 동적 경로 매개변수를 가져오는 Hook
   const params = useParams();
   const [post, setPost] = useState(null);
 

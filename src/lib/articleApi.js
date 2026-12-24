@@ -37,9 +37,13 @@ export async function getArticle(id) {
 
 export async function getArticleComments({ postId, cursor, limit = 5 }) {
   const params = new URLSearchParams({
-    cursor,
     limit,
   });
+
+  if (cursor) {
+    params.set("cursor", cursor);
+  }
+
   const res = await fetch(`${BASE_URL}/articles/${postId}/comments?${params}`);
 
   if (!res.ok) {
