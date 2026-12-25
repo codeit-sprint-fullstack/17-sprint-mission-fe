@@ -35,6 +35,42 @@ export async function getArticle(id) {
   return data;
 }
 
+export async function createArticle({ title, content }) {
+  const res = await fetch(`${BASE_URL}/articles`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ title, content }),
+  });
+
+  if (!res.ok) {
+    throw new Error("게시글 작성 실패");
+  }
+
+  const data = await res.json();
+
+  return data;
+}
+
+export async function updateArticle({ id, title, content }) {
+  const res = await fetch(`${BASE_URL}/articles/${id}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ title, content }),
+  });
+
+  if (!res.ok) {
+    throw new Error("게시글 수정 실패");
+  }
+
+  const data = await res.json();
+
+  return data;
+}
+
 export async function getArticleComments({ postId, cursor, limit = 5 }) {
   const params = new URLSearchParams({
     limit,
