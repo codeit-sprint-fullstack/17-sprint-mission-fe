@@ -10,6 +10,11 @@ export default function CommentCard({ data, onRefresh }) {
   const [isEditing, setIsEditing] = useState(false);
   const [content, setContent] = useState(data.content);
 
+  function handleEdit() {
+    setContent(data.content);
+    setIsEditing(true);
+  }
+
   async function handleDelete() {
     await deleteArticleComment(data.id);
     onRefresh();
@@ -46,18 +51,9 @@ export default function CommentCard({ data, onRefresh }) {
           // 수정 중이 아닐 때
           <>
             <span>{data.content}</span>
-            <button
-              type="button"
-              onClick={() => {
-                setContent(data.content);
-                setIsEditing(true);
-              }}
-            >
-              수정하기
-            </button>
           </>
         )}
-        <MoreMenu />
+        <MoreMenu onEdit={handleEdit} onDelete={handleDelete} />
       </div>
       <div>
         <Image

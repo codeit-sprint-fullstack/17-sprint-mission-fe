@@ -4,10 +4,10 @@ import { createArticleComment } from "@/lib/articleApi";
 import { useState } from "react";
 
 export default function CommentForm({ postId, onRefresh }) {
-  const [content, setContent] = useState();
+  const [content, setContent] = useState("");
 
   async function handleSubmit(e) {
-    e.prventdefault();
+    e.preventDefault();
 
     await createArticleComment({ postId, content });
 

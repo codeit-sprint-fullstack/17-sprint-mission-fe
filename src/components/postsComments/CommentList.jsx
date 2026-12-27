@@ -31,7 +31,7 @@ export default function CommentList() {
     });
     setCommentData((prev) => ({
       pagination: data.pagination,
-      comment: [...prev.comments, ...data.comments],
+      comments: [...prev.comments, ...data.comments],
     }));
   }
 
