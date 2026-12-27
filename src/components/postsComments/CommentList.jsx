@@ -24,6 +24,17 @@ export default function CommentList() {
     loadData();
   }, [params.id, refreshKey]);
 
+  async function handleLoadMore() {
+    const data = await getArticleComments({
+      postId: params.id,
+      cursor: commentData.pagination.nextCursor,
+    });
+    setCommentData((prev) => ({
+      pagination: data.pagination,
+      comment: [...prev.comments, ...data.comments],
+    }));
+  }
+
   if (!commentData) {
     return <p>로딩 중</p>;
   }
@@ -40,7 +51,14 @@ export default function CommentList() {
   return (
     <section>
       <CommentForm postId={params.id} onRefresh={refreshComments} />
+
       {comments}
+
+      {commentData.pagination.hasNext && (
+        <button type="button" onClick={handleLoadMore}>
+          더보기
+        </button>
+      )}
     </section>
   );
 }
