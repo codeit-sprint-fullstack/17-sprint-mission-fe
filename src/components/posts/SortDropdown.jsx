@@ -14,7 +14,11 @@ export default function SortDropdown() {
   }
 
   return (
-    <select value={orderBy} onChange={handleChange}>
+    <select
+      className="post-sort"
+      value={orderBy}
+      onChange={handleChange}
+    >
       <option value="recent">최신순</option>
     </select>
   );

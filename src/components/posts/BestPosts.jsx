@@ -7,5 +7,10 @@ export default async function BestPosts() {
     return <PostCard key={post.id} data={post} />;
   });
 
-  return <section>{best}</section>;
+  return (
+    <section className="best-posts">
+      <h2 className="board-heading">베스트 게시글</h2>
+      <div className="best-posts-grid">{best}</div>
+    </section>
+  );
 }

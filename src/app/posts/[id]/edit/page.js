@@ -4,6 +4,7 @@ import PostForm from "@/components/posts/PostForm";
 import { getArticle, updateArticle } from "@/lib/articleApi";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import "@/style/board.css";
 
 export default function EditPage() {
   const params = useParams();
@@ -25,7 +26,7 @@ export default function EditPage() {
   }
 
   if (!post) {
-    return <p>로딩 중</p>;
+    return <p className="board-loading">로딩 중</p>;
   }
 
   return <PostForm initialData={post} onSubmit={handleUpdate} />;

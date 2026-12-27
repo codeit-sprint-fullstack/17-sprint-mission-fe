@@ -5,6 +5,7 @@ import CommentCard from "./CommentCard";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import CommentForm from "./CommentForm";
+import "@/style/comments.css";
 
 export default function CommentList() {
   const params = useParams();
@@ -36,7 +37,7 @@ export default function CommentList() {
   }
 
   if (!commentData) {
-    return <p>로딩 중</p>;
+    return <p className="board-loading">로딩 중</p>;
   }
   const comments = commentData.comments.map((comment) => {
     return (
@@ -55,7 +56,11 @@ export default function CommentList() {
       {comments}
 
       {commentData.pagination.hasNext && (
-        <button type="button" onClick={handleLoadMore}>
+        <button
+          type="button"
+          className="board-button comment-more"
+          onClick={handleLoadMore}
+        >
           더보기
         </button>
       )}

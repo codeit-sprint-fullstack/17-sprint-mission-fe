@@ -8,5 +8,5 @@ export default async function PostList({ keyword, orderBy }) {
     return <PostCard key={post.id} data={post} />;
   });
 
-  return <section>{cards}</section>;
+  return <section className="post-list">{cards}</section>;
 }

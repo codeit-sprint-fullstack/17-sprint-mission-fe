@@ -14,7 +14,7 @@ export default function SearchBar() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className="post-search">
       <input
         type="text"
         value={keyword}

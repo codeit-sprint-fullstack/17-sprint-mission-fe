@@ -1,16 +1,21 @@
 import { useState } from "react";
+import "@/style/more-menu.css";
 
 export default function MoreMenu({ onEdit, onDelete }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <>
-      <button type="button" onClick={() => setIsOpen(!isOpen)}>
+    <div className="more-menu">
+      <button
+        type="button"
+        className="more-menu-toggle"
+        onClick={() => setIsOpen(!isOpen)}
+      >
         ⋮
       </button>
 
       {isOpen && (
-        <div>
+        <div className="more-menu-list">
           <button type="button" onClick={onEdit}>
             수정하기
           </button>
@@ -19,6 +24,6 @@ export default function MoreMenu({ onEdit, onDelete }) {
           </button>
         </div>
       )}
-    </>
+    </div>
   );
 }

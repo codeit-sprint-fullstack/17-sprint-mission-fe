@@ -1,0 +1,38 @@
+.more-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.more-menu-toggle {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #9ca3af;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+  cursor: pointer;
+}
+
+.more-menu-list {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: 8.6875rem; /*139*/
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+}
+
+.more-menu-list button {
+  height: 2.875rem; /*46*/
+  color: #6b7280;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.more-menu-list button:hover {
+  background-color: #f3f4f6;
+}

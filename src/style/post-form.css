@@ -1,0 +1,31 @@
+/* 왼쪽: 제목 / 오른쪽: 등록 버튼, 나머지는 한 줄 전체 */
+.post-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.post-form label {
+  grid-column: 1 / -1;
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.125rem; /*18*/
+  line-height: 1.625rem;
+  font-weight: 700;
+}
+
+/* 첫 번째 라벨(제목)은 위 여백을 더 크게 */
+.post-form label[for="title"] {
+  margin-top: 2rem;
+}
+
+.post-form .board-input {
+  grid-column: 1 / -1;
+}
+
+.post-form input.board-input {
+  height: 3.5rem; /*56*/
+}
+
+.post-form textarea.board-input {
+  height: 17.625rem; /*282*/
+}
