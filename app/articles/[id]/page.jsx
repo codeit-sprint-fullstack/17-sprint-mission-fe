@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticleMenu from '@/components/ArticleMenu';
+import CommentForm from '@/components/CommentForm';
 import CommentList from '@/components/CommentList';
 import { getArticle, getArticleComments } from '@/lib/api';
 import { formatDate, getFakeMeta } from '@/lib/articleMeta';
@@ -43,9 +44,9 @@ export default async function ArticleDetailPage({ params }) {
         <p className="mt-6 text-lg whitespace-pre-wrap text-gray-800">{article.content}</p>
       </article>
 
-      <section className="mt-8">
-        <h3 className="mb-6 text-base font-semibold text-gray-900">댓글</h3>
-        <CommentList comments={comments} />
+      <section className="mt-8 flex flex-col gap-6">
+        <CommentForm articleId={article.id} />
+        <CommentList articleId={article.id} comments={comments} />
       </section>
 
       <div className="mt-16 flex justify-center">

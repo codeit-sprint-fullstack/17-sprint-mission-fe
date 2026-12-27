@@ -1,6 +1,6 @@
 import CommentItem from '@/components/CommentItem';
 
-export default function CommentList({ comments }) {
+export default function CommentList({ articleId, comments }) {
   if (comments.length === 0) {
     return (
       <p className="py-12 text-center text-base whitespace-pre-line text-gray-400">
@@ -13,7 +13,7 @@ export default function CommentList({ comments }) {
     <ul className="flex flex-col gap-6">
       {comments.map((comment) => (
         <li key={comment.id}>
-          <CommentItem comment={comment} />
+          <CommentItem articleId={articleId} comment={comment} />
         </li>
       ))}
     </ul>

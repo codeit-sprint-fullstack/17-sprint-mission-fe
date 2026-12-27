@@ -2,7 +2,14 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { deleteArticle, patchArticle, postArticle } from '@/lib/api';
+import {
+  deleteArticle,
+  deleteComment,
+  patchArticle,
+  patchComment,
+  postArticle,
+  postArticleComment,
+} from '@/lib/api';
 
 // 브라우저가 아니라 Next.js 서버에서 실행된다. 그래서 백엔드 CORS 설정이 필요 없다.
 export async function createArticle({ title, content }) {
@@ -51,4 +58,45 @@ export async function updateArticle(id, { title, content }) {
   revalidatePath('/articles');
   revalidatePath(`/articles/${id}`);
   redirect(`/articles/${id}`);
+}
+
+// 댓글은 페이지를 이동하지 않는다. 상세 페이지를 다시 그려서 새 댓글이 보이게 한다.
+export async function createComment(articleId, content) {
+  const trimmed = content.trim();
+  if (!trimmed) return { error: '댓글을 입력해주세요.' };
+
+  try {
+    await postArticleComment(articleId, { content: trimmed });
+  } catch (error) {
+    return { error: error.message };
+  }
+
+  revalidatePath(`/articles/${articleId}`);
+  return { ok: true };
+}
+
+// articleId는 어느 상세 페이지를 다시 그릴지 알려 주려고 받는다.
+export async function updateComment(articleId, commentId, content) {
+  const trimmed = content.trim();
+  if (!trimmed) return { error: '댓글을 입력해주세요.' };
+
+  try {
+    await patchComment(commentId, { content: trimmed });
+  } catch (error) {
+    return { error: error.message };
+  }
+
+  revalidatePath(`/articles/${articleId}`);
+  return { ok: true };
+}
+
+export async function removeComment(articleId, commentId) {
+  try {
+    await deleteComment(commentId);
+  } catch (error) {
+    return { error: error.message };
+  }
+
+  revalidatePath(`/articles/${articleId}`);
+  return { ok: true };
 }
