@@ -18,7 +18,7 @@ export default function SearchBar() {
       <input
         type="text"
         value={keyword}
-        placeholder="검색할 상품을 입력해주세요."
+        placeholder="검색할 게시글을 입력해주세요."
         onChange={(e) => setKeyword(e.target.value)}
       />
       <button type="submit">검색</button>

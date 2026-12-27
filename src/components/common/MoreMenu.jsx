@@ -1,9 +1,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { deleteArticle } from "@/lib/articleApi";
+import { useRouter } from "next/navigation";
 
 export default function MoreMenu({ id }) {
   const [isOpen, setIsOpen] = useState(false);
+  const router = useRouter();
 
   async function handleDelete() {
     await deleteArticle(id);

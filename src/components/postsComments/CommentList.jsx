@@ -4,10 +4,16 @@ import { getArticleComments } from "@/lib/articleApi";
 import CommentCard from "./CommentCard";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
+import CommentForm from "./CommentForm";
 
 export default function CommentList() {
   const params = useParams();
   const [commentData, setCommentData] = useState(null);
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  function refreshComments() {
+    setRefreshKey((prev) => prev + 1);
+  }
 
   useEffect(() => {
     async function loadData() {
@@ -16,7 +22,7 @@ export default function CommentList() {
     }
 
     loadData();
-  }, [params.id]);
+  }, [params.id, refreshKey]);
 
   if (!commentData) {
     return <p>로딩 중</p>;
@@ -25,5 +31,10 @@ export default function CommentList() {
     return <CommentCard key={comment.id} data={comment} />;
   });
 
-  return <section>{comments}</section>;
+  return (
+    <section>
+      <CommentForm postId={params.id} onRefresh={refreshComments} />
+      {comments}
+    </section>
+  );
 }

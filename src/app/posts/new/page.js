@@ -7,7 +7,7 @@ export default function NewPost() {
   const router = useRouter();
 
   async function handleCreate(data) {
-    await createArticle(data);
+    const article = await createArticle(data);
     router.push(`/posts/${article.id}`);
   }
 
