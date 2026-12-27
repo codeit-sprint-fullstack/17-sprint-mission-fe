@@ -10,7 +10,7 @@ export default function BestArticleCard({ article }) {
         🏅 Best
       </span>
       <div className="mt-4 flex items-start justify-between gap-2">
-        <h3 className="line-clamp-2 text-xl font-semibold text-gray-800">{article.title}</h3>
+        <h3 className="line-clamp-2 text-lg font-semibold text-gray-800 md:text-xl">{article.title}</h3>
         <div className="flex size-18 shrink-0 items-center justify-center rounded-lg border border-gray-100 bg-white">
           <Image src={DEFAULT_ARTICLE_IMAGE} alt="" width={48} height={48} />
         </div>

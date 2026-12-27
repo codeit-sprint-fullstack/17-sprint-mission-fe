@@ -6,6 +6,9 @@ import BestArticleCard from '@/components/BestArticleCard';
 import { getArticles } from '@/lib/api';
 import { toSortValue } from '@/lib/articleMeta';
 
+// index 0: 항상 보임, 1: 태블릿부터, 2: PC부터
+const BEST_VISIBILITY = [undefined, 'hidden md:block', 'hidden xl:block'];
+
 export const metadata = {
   title: '자유게시판 | 판다마켓',
 };
@@ -23,12 +26,13 @@ export default async function ArticlesPage({ searchParams }) {
   ]);
 
   return (
-    <div className="mx-auto max-w-300 px-6 py-6">
+    <div className="mx-auto max-w-300 px-4 pt-4 pb-16 md:px-6 md:pt-6">
       <section>
-        <h2 className="text-xl font-bold text-gray-900">베스트 게시글</h2>
-        <ul className="mt-6 grid grid-cols-3 gap-6">
-          {best.list.map((article) => (
-            <li key={article.id}>
+        <h2 className="text-lg font-bold text-gray-900 md:text-xl">베스트 게시글</h2>
+        {/* 모바일 1개, 태블릿 2개, PC 3개. 3개를 받아 두고 작은 화면에서는 뒤의 카드를 숨긴다. */}
+        <ul className="mt-4 grid grid-cols-1 gap-4 md:mt-6 md:grid-cols-2 md:gap-6 xl:grid-cols-3">
+          {best.list.map((article, index) => (
+            <li key={article.id} className={BEST_VISIBILITY[index]}>
               <Link href={`/articles/${article.id}`} className="block">
                 <BestArticleCard article={article} />
               </Link>
@@ -39,7 +43,7 @@ export default async function ArticlesPage({ searchParams }) {
 
       <section className="mt-10">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-gray-900">게시글</h2>
+          <h2 className="text-lg font-bold text-gray-900 md:text-xl">게시글</h2>
           <Link
             href="/articles/new"
             className="rounded-lg bg-[#3692ff] px-6 py-2 font-semibold text-white hover:bg-[#1967d6]"
@@ -47,7 +51,7 @@ export default async function ArticlesPage({ searchParams }) {
             글쓰기
           </Link>
         </div>
-        <div className="mt-6 flex gap-4">
+        <div className="mt-4 flex gap-2 md:mt-6 md:gap-4">
           <ArticleSearch keyword={keyword} orderBy={orderBy} />
           <ArticleSortDropdown orderBy={orderBy} keyword={keyword} />
         </div>
@@ -56,7 +60,7 @@ export default async function ArticlesPage({ searchParams }) {
             {keyword ? `'${keyword}'에 대한 검색 결과가 없습니다.` : '게시글이 없습니다.'}
           </p>
         ) : (
-          <ul className="mt-6 flex flex-col gap-6">
+          <ul className="mt-4 flex flex-col gap-6 md:mt-6">
             {list.map((article) => (
               <li key={article.id}>
                 <Link href={`/articles/${article.id}`} className="block">

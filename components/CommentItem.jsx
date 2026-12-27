@@ -51,7 +51,7 @@ export default function CommentItem({ articleId, comment }) {
             onChange={(event) => setDraft(event.target.value)}
             aria-label="댓글 수정"
             autoFocus
-            className="h-20 resize-none rounded-xl bg-gray-100 px-6 py-4 text-base text-gray-800 focus:outline-2 focus:outline-[#3692ff]"
+            className="h-20 resize-none rounded-xl bg-gray-100 px-4 py-3 text-base md:px-6 md:py-4 text-gray-800 focus:outline-2 focus:outline-[#3692ff]"
           />
           {error && (
             <p role="alert" className="text-sm text-red-500">

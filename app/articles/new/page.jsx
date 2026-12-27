@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function NewArticlePage() {
   return (
-    <div className="mx-auto max-w-300 px-6 py-6">
+    <div className="mx-auto max-w-300 px-4 pt-4 pb-16 md:px-6 md:pt-6">
       <ArticleForm heading="게시글 쓰기" action={createArticle} />
     </div>
   );

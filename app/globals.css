@@ -1,5 +1,11 @@
 @import 'tailwindcss';
 
+/* 판다마켓 시안 기준 화면 크기
+   모바일: ~767px (접두사 없음) / 태블릿: 768px~ (md:) / PC: 1200px~ (xl:)
+   Tailwind 기본 xl은 1280px이라 1200px(75rem)로 바꾼다. */
+@theme {
+  --breakpoint-xl: 75rem;
+}
 
 body {
   font-family:

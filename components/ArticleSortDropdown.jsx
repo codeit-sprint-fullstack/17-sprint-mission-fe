@@ -36,9 +36,11 @@ export default function ArticleSortDropdown({ orderBy, keyword }) {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
-        className="flex h-10.5 w-32.5 items-center justify-between rounded-xl border border-gray-200 bg-white px-5 text-base text-gray-800"
+        aria-label={`정렬: ${current.label}`}
+        className="flex h-10.5 w-10.5 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white text-base text-gray-800 md:w-32.5 md:justify-between md:px-5"
       >
-        {current.label}
+        {/* 모바일에서는 글자를 숨기고 ▾ 아이콘만 보여준다 */}
+        <span className="hidden md:inline">{current.label}</span>
         <span aria-hidden="true" className={`text-gray-500 transition-transform ${isOpen ? 'rotate-180' : ''}`}>
           ▾
         </span>

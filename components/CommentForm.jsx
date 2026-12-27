@@ -36,7 +36,7 @@ export default function CommentForm({ articleId }) {
         value={content}
         onChange={(event) => setContent(event.target.value)}
         placeholder="댓글을 입력해주세요."
-        className="h-26 resize-none rounded-xl bg-gray-100 px-6 py-4 text-base text-gray-800 placeholder:text-gray-400 focus:outline-2 focus:outline-[#3692ff]"
+        className="h-26 resize-none rounded-xl bg-gray-100 px-4 py-3 text-base md:px-6 md:py-4 text-gray-800 placeholder:text-gray-400 focus:outline-2 focus:outline-[#3692ff]"
       />
       {error && (
         <p role="alert" className="text-sm text-red-500">

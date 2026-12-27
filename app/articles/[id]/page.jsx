@@ -26,10 +26,10 @@ export default async function ArticleDetailPage({ params }) {
   const { nickname, likeCount } = getFakeMeta(article.id);
 
   return (
-    <div className="mx-auto max-w-300 px-6 py-8">
+    <div className="mx-auto max-w-300 px-4 pt-4 pb-16 md:px-6 md:pt-8">
       <article>
         <div className="flex items-start justify-between gap-4">
-          <h2 className="text-xl font-bold text-gray-800">{article.title}</h2>
+          <h2 className="text-base font-bold text-gray-800 md:text-xl">{article.title}</h2>
           <ArticleMenu articleId={article.id} />
         </div>
         <div className="mt-4 flex items-center gap-4 border-b border-gray-200 pb-4 text-sm">
@@ -41,7 +41,7 @@ export default async function ArticleDetailPage({ params }) {
           </span>
         </div>
         {/* whitespace-pre-wrap: 입력할 때 넣은 줄바꿈을 그대로 보여준다 */}
-        <p className="mt-6 text-lg whitespace-pre-wrap text-gray-800">{article.content}</p>
+        <p className="mt-4 text-base whitespace-pre-wrap text-gray-800 md:mt-6 md:text-lg">{article.content}</p>
       </article>
 
       <section className="mt-8 flex flex-col gap-6">
@@ -49,7 +49,7 @@ export default async function ArticleDetailPage({ params }) {
         <CommentList articleId={article.id} comments={comments} />
       </section>
 
-      <div className="mt-16 flex justify-center">
+      <div className="mt-10 flex justify-center md:mt-16">
         <Link
           href="/articles"
           className="rounded-full bg-[#3692ff] px-10 py-3 font-semibold text-white hover:bg-[#1967d6]"

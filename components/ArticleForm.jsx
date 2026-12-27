@@ -37,7 +37,7 @@ export default function ArticleForm({
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold text-gray-800">{heading}</h2>
+        <h2 className="text-lg font-bold text-gray-800 md:text-xl">{heading}</h2>
         <button
           type="submit"
           disabled={!isValid || isPending}
@@ -54,7 +54,7 @@ export default function ArticleForm({
       )}
 
       <div className="flex flex-col gap-3">
-        <label htmlFor="title" className="text-lg font-bold text-gray-800">
+        <label htmlFor="title" className="text-base font-bold text-gray-800 md:text-lg">
           *제목
         </label>
         <input
@@ -63,12 +63,12 @@ export default function ArticleForm({
           value={values.title}
           onChange={handleChange}
           placeholder="제목을 입력해주세요"
-          className="rounded-xl bg-gray-100 px-6 py-4 text-base text-gray-800 placeholder:text-gray-400 focus:outline-2 focus:outline-[#3692ff]"
+          className="rounded-xl bg-gray-100 px-4 py-3 text-base md:px-6 md:py-4 text-gray-800 placeholder:text-gray-400 focus:outline-2 focus:outline-[#3692ff]"
         />
       </div>
 
       <div className="flex flex-col gap-3">
-        <label htmlFor="content" className="text-lg font-bold text-gray-800">
+        <label htmlFor="content" className="text-base font-bold text-gray-800 md:text-lg">
           *내용
         </label>
         <textarea
@@ -77,7 +77,7 @@ export default function ArticleForm({
           value={values.content}
           onChange={handleChange}
           placeholder="내용을 입력해주세요"
-          className="h-70 resize-none rounded-xl bg-gray-100 px-6 py-4 text-base text-gray-800 placeholder:text-gray-400 focus:outline-2 focus:outline-[#3692ff]"
+          className="h-50 resize-none rounded-xl bg-gray-100 px-4 py-3 text-base md:h-70 md:px-6 md:py-4 text-gray-800 placeholder:text-gray-400 focus:outline-2 focus:outline-[#3692ff]"
         />
       </div>
     </form>

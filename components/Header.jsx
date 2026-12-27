@@ -3,8 +3,8 @@ import Link from 'next/link';
 
 export default function Header() {
   return (
-    <header className="h-17.5 border-b border-gray-200 bg-white">
-      <div className="mx-auto flex h-full max-w-300 items-center gap-7 px-6">
+    <header className="h-15 border-b border-gray-200 bg-white md:h-17.5">
+      <div className="mx-auto flex h-full max-w-300 items-center gap-2.5 px-4 md:gap-7 md:px-6">
         <Link href="/">
           <Image
             src="/images/pandamarket-logo.png"
@@ -12,15 +12,16 @@ export default function Header() {
             width={153}
             height={51}
             loading="eager"
+            className="h-auto w-24 md:w-38.25"
           />
         </Link>
-        <nav className="flex gap-6 font-bold">
+        <nav className="flex gap-2.5 text-sm font-bold md:gap-6 md:text-base">
           <Link href="/articles">자유게시판</Link>
           <Link href="/items">중고마켓</Link>
         </nav>
         <Link
           href="/login"
-          className="ml-auto rounded-lg bg-[#3692ff] px-6 py-2.5 font-bold text-white"
+          className="ml-auto shrink-0 rounded-lg bg-[#3692ff] px-3 py-2 text-sm font-bold text-white md:px-6 md:py-2.5 md:text-base"
         >
           로그인
         </Link>
