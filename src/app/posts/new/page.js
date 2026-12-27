@@ -4,11 +4,11 @@ import { createArticle } from "@/lib/articleApi";
 import { useRouter } from "next/navigation";
 
 export default function NewPost() {
-  const router = useRouter;
+  const router = useRouter();
 
   async function handleCreate(data) {
     await createArticle(data);
-    router.push("/posts");
+    router.push(`/posts/${article.id}`);
   }
 
   return <PostForm onSubmit={handleCreate} />;

@@ -1,8 +1,14 @@
 import { useState } from "react";
 import Link from "next/link";
+import { deleteArticle } from "@/lib/articleApi";
 
 export default function MoreMenu({ id }) {
   const [isOpen, setIsOpen] = useState(false);
+
+  async function handleDelete() {
+    await deleteArticle(id);
+    router.push("/posts");
+  }
 
   return (
     <>
@@ -13,7 +19,9 @@ export default function MoreMenu({ id }) {
       {isOpen && (
         <div>
           <Link href={`/posts/${id}/edit`}>수정하기</Link>
-          <button type="button">삭제하기</button>
+          <button type="button" onClick={handleDelete}>
+            삭제하기
+          </button>
         </div>
       )}
     </>
