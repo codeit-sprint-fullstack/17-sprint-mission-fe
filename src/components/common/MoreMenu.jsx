@@ -1,7 +1,9 @@
 import { useState } from "react";
+import Link from "next/link";
 
-export default function MoreMenu() {
+export default function MoreMenu({ id }) {
   const [isOpen, setIsOpen] = useState(false);
+
   return (
     <>
       <button type="button" onClick={() => setIsOpen(!isOpen)}>
@@ -10,8 +12,8 @@ export default function MoreMenu() {
 
       {isOpen && (
         <div>
-          <button>수정하기</button>
-          <button>삭제하기</button>
+          <Link href={`/posts/${id}/edit`}>수정하기</Link>
+          <button type="button">삭제하기</button>
         </div>
       )}
     </>

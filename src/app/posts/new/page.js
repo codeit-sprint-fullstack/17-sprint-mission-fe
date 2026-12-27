@@ -1,5 +1,15 @@
+"use client";
 import PostForm from "@/components/posts/PostForm";
+import { createArticle } from "@/lib/articleApi";
+import { useRouter } from "next/navigation";
 
 export default function NewPost() {
-  return <PostForm />;
+  const router = useRouter;
+
+  async function handleCreate(data) {
+    await createArticle(data);
+    router.push("/posts");
+  }
+
+  return <PostForm onSubmit={handleCreate} />;
 }

@@ -8,6 +8,7 @@ export default function PostForm({ initialData, onSubmit }) {
 
   function handleSubmit(e) {
     e.preventDefault();
+    onSubmit({ title, content });
   }
 
   return (

@@ -28,7 +28,7 @@ export default function PostDetail() {
     <section>
       <div>
         <h1>{post.title}</h1>
-        <MoreMenu />
+        <MoreMenu id={post.id} />
       </div>
       <div>
         <p>총명한 판다</p>
