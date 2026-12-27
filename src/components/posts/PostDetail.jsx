@@ -11,12 +11,25 @@ export default function PostDetail() {
   const params = useParams();
   const router = useRouter();
   const [post, setPost] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     async function loadData() {
-      const data = await getArticle(params.id);
-      setPost(data);
+      setIsLoading(true);
+      setError(null);
+
+      try {
+        const data = await getArticle(params.id);
+        setPost(data);
+      } catch (error) {
+        console.error("게시글 조회 실패", error);
+        setError("게시글을 불러오지 못했습니다.");
+      } finally {
+        setIsLoading(false);
+      }
     }
+
     loadData();
   }, [params.id]);
 
@@ -25,12 +38,25 @@ export default function PostDetail() {
   }
 
   async function handleDelete() {
-    await deleteArticle(post.id);
-    router.push("/posts");
+    try {
+      await deleteArticle(post.id);
+      router.push("/posts");
+    } catch (error) {
+      console.error("게시글 삭제 실패", error);
+      alert("게시글 삭제에 실패했습니다.");
+    }
+  }
+
+  if (isLoading) {
+    return <p className="board-loading">로딩 중</p>;
+  }
+
+  if (error) {
+    return <p className="board-loading">{error}</p>;
   }
 
   if (!post) {
-    return <p className="board-loading">로딩 중</p>;
+    return <p className="board-loading">게시글이 없습니다.</p>;
   }
 
   const date = new Date(post.createdAt);

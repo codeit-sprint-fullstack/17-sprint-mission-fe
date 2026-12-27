@@ -2,7 +2,19 @@ import { getArticles } from "@/lib/articleApi";
 import PostCard from "./PostCard";
 
 export default async function BestPosts() {
-  const posts = await getArticles({ page: 1, pageSize: 3, orderBy: "recent" });
+  let posts;
+
+  try {
+    posts = await getArticles({
+      page: 1,
+      pageSize: 3,
+      orderBy: "recent",
+    });
+  } catch (error) {
+    console.error(error);
+    return <p>베스트 게시글을 불러오지 못했습니다.</p>;
+  }
+
   const best = posts.article.map((post) => {
     return <PostCard key={post.id} data={post} />;
   });

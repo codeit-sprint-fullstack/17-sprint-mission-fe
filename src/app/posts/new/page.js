@@ -1,4 +1,5 @@
 "use client";
+
 import PostForm from "@/components/posts/PostForm";
 import { createArticle } from "@/lib/articleApi";
 import { useRouter } from "next/navigation";

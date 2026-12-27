@@ -7,10 +7,23 @@ import "@/style/post-form.css";
 export default function PostForm({ initialData, onSubmit }) {
   const [title, setTitle] = useState(initialData?.title ?? "");
   const [content, setContent] = useState(initialData?.content ?? "");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    onSubmit({ title, content });
+
+    if (isSubmitting || !title.trim() || !content.trim()) return;
+
+    setIsSubmitting(true);
+
+    try {
+      await onSubmit({ title, content });
+    } catch (error) {
+      console.error(error);
+      alert("게시글 저장에 실패했습니다. 다시 시도해 주세요.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -20,9 +33,9 @@ export default function PostForm({ initialData, onSubmit }) {
         <button
           type="submit"
           className="board-button"
-          disabled={!(title.trim() && content.trim())}
+          disabled={!(title.trim() && content.trim()) || isSubmitting}
         >
-          등록
+          {isSubmitting ? "처리 중" : "등록"}
         </button>
         <label htmlFor="title">*제목</label>
         <input
@@ -32,6 +45,7 @@ export default function PostForm({ initialData, onSubmit }) {
           placeholder="제목을 입력해주세요"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
+          disabled={isSubmitting}
         />
         <label htmlFor="content">*내용</label>
         <textarea
@@ -40,6 +54,7 @@ export default function PostForm({ initialData, onSubmit }) {
           placeholder="내용을 입력해주세요"
           value={content}
           onChange={(e) => setContent(e.target.value)}
+          disabled={isSubmitting}
         />
       </form>
     </section>

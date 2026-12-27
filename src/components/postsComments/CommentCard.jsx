@@ -10,21 +10,46 @@ export default function CommentCard({ data, onRefresh }) {
   const date = new Date(data.createdAt);
   const [isEditing, setIsEditing] = useState(false);
   const [content, setContent] = useState(data.content);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   function handleEdit() {
+    if (isSubmitting) return;
+
     setContent(data.content);
     setIsEditing(true);
   }
 
   async function handleDelete() {
-    await deleteArticleComment(data.id);
-    onRefresh();
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+
+    try {
+      await deleteArticleComment(data.id);
+      onRefresh();
+    } catch (error) {
+      console.error(error);
+      alert("댓글 삭제에 실패했습니다. 다시 시도해 주세요.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   async function handleUpdate() {
-    await updateArticleComment({ id: data.id, content });
-    setIsEditing(false);
-    onRefresh();
+    if (isSubmitting || !content.trim()) return;
+
+    setIsSubmitting(true);
+
+    try {
+      await updateArticleComment({ id: data.id, content });
+      setIsEditing(false);
+      onRefresh();
+    } catch (error) {
+      console.error(error);
+      alert("댓글 수정에 실패했습니다. 다시 시도해 주세요.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -37,19 +62,21 @@ export default function CommentCard({ data, onRefresh }) {
               className="board-input"
               value={content}
               onChange={(e) => setContent(e.target.value)}
+              disabled={isSubmitting}
             />
             <button
               type="button"
               className="board-button"
               onClick={handleUpdate}
-              disabled={!content.trim()}
+              disabled={!content.trim() || isSubmitting}
             >
-              수정 완료
+              {isSubmitting ? "처리 중" : "수정 완료"}
             </button>
             <button
               type="button"
               className="comment-cancel"
               onClick={() => setIsEditing(false)}
+              disabled={isSubmitting}
             >
               취소
             </button>
