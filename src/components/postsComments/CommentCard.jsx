@@ -2,13 +2,61 @@
 
 import Image from "next/image";
 import MoreMenu from "../common/MoreMenu";
+import { deleteArticleComment, updateArticleComment } from "@/lib/articleApi";
+import { useState } from "react";
 
-export default function CommentCard({ data }) {
+export default function CommentCard({ data, onRefresh }) {
   const date = new Date(data.createdAt);
+  const [isEditing, setIsEditing] = useState(false);
+  const [content, setContent] = useState(data.content);
+
+  async function handleDelete() {
+    await deleteArticleComment(data.id);
+    onRefresh();
+  }
+
+  async function handleUpdate() {
+    await updateArticleComment({ id: data.id, content });
+    setIsEditing(false);
+    onRefresh();
+  }
+
   return (
     <article>
       <div>
-        <span>{data.content}</span>
+        {isEditing ? (
+          <>
+            {/* 수정 중일 때 */}
+            <textarea
+              value={content}
+              onChange={(e) => setContent(e.target.value)}
+            />
+            <button
+              type="button"
+              onClick={handleUpdate}
+              disabled={!content.trim()}
+            >
+              수정 완료
+            </button>
+            <button type="button" onClick={() => setIsEditing(false)}>
+              취소
+            </button>
+          </>
+        ) : (
+          // 수정 중이 아닐 때
+          <>
+            <span>{data.content}</span>
+            <button
+              type="button"
+              onClick={() => {
+                setContent(data.content);
+                setIsEditing(true);
+              }}
+            >
+              수정하기
+            </button>
+          </>
+        )}
         <MoreMenu />
       </div>
       <div>

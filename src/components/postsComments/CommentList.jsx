@@ -28,7 +28,13 @@ export default function CommentList() {
     return <p>로딩 중</p>;
   }
   const comments = commentData.comments.map((comment) => {
-    return <CommentCard key={comment.id} data={comment} />;
+    return (
+      <CommentCard
+        key={comment.id}
+        data={comment}
+        onRefresh={refreshComments}
+      />
+    );
   });
 
   return (
