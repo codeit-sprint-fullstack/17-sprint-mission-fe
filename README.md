@@ -1,72 +1,105 @@
-# 판다마켓 자유게시판 목 API (코드잇 풀스택 스프린트 미션 7)
+# 판다마켓 자유게시판 (코드잇 풀스택 스프린트 미션 7)
 
-스프린트 미션 7을 서버 없이 시작할 수 있게 만든 Next.js App Router 프로젝트입니다. 화면은 비어 있고, 자유게시판에 필요한 **API 함수와 목 데이터**만 들어 있습니다. 화면과 데이터 연동은 미션 요구사항에 따라 직접 구현합니다.
+Next.js App Router로 만든 판다마켓 **자유게시판**입니다. 미션 6에서 만든 Express 백엔드 API와 연결해 게시글과 댓글을 조회·등록·수정·삭제합니다.
 
-- 언어: JavaScript (TypeScript 미사용)
-- `lib/api.js`의 작성 방식은 수업 실습 Watchit과 같습니다.
-- 응답 모양은 [판다마켓 API 문서](https://panda-market-api.vercel.app/docs)의 스키마를 따릅니다.
+- 강사님 시작 코드(목 API)에서 출발해, API 함수를 내 백엔드에 맞게 바꾸고 화면을 구현했습니다.
+- 모바일·태블릿·PC 반응형을 적용했습니다.
 
-## 시작하기
+## 사용 기술
+
+- Next.js 16 (App Router, Turbopack)
+- React 19
+- Tailwind CSS v4
+- JavaScript (TypeScript 미사용)
+
+## 주요 기능
+
+### 게시글 목록 (`/articles`)
+
+- 내 목록 API(`GET /api/articles`)를 offset·limit 방식으로 사용
+- 베스트 게시글: 최신 순 3개를 요청 (모바일 1개, 태블릿 2개, PC 3개 표시)
+- 제목 일부로 검색 (`?keyword=`)
+- 드롭다운으로 "최신 순" 정렬 (`?orderBy=`), 검색해도 정렬 유지
+- 이미지는 디폴트 이미지, 닉네임과 좋아요 수는 프론트에서 만든 임의값 (게시글 id로 계산해 새로고침해도 같은 값)
+- 게시글을 누르면 상세 페이지로 이동, "글쓰기" 버튼으로 등록 페이지 이동
+
+### 게시글 등록 (`/articles/new`)과 수정 (`/articles/[id]/edit`)
+
+- 등록과 수정이 같은 폼 컴포넌트(`ArticleForm`)를 사용
+- 제목과 내용을 모두 입력하면 버튼 활성화 (공백만 입력하면 비활성화)
+- 등록은 POST 후 상세 페이지로 이동, 수정은 PATCH 후 상세 페이지로 이동
+
+### 게시글 상세 (`/articles/[id]`)
+
+- GET으로 조회, 없는 게시글이면 404 페이지
+- ⋮ 메뉴에서 수정하기·삭제하기 (삭제는 확인 후 DELETE, 목록으로 이동)
+
+### 댓글
+
+- 댓글 목록 조회 (cursor 방식 API)
+- 댓글을 입력하면 '등록' 버튼 활성화, POST로 등록하면 새로고침 없이 목록에 표시
+- ⋮ 메뉴에서 그 자리에서 수정(PATCH)·삭제(DELETE)
+
+## 구현 방식
+
+- **서버 컴포넌트에서 데이터 조회**: 목록·상세 페이지가 서버에서 API를 불러 그립니다. 검색어와 정렬은 URL 쿼리에 담아 새로고침·뒤로 가기에도 유지됩니다.
+- **Server Action으로 등록·수정·삭제**: 요청을 브라우저가 아니라 Next.js 서버가 보내므로, 백엔드 CORS 설정을 바꾸지 않아도 됩니다. 처리 후 `revalidatePath`로 화면을 갱신하고 `redirect`로 이동합니다.
+- **목 데이터 전환**: `NEXT_PUBLIC_USE_MOCK=true`로 실행하면 백엔드 없이 `lib/mock.js`의 목 데이터로 동작합니다.
+- **반응형 기준**: 모바일 ~767px(기본) / 태블릿 768px~(`md:`) / PC 1200px~(`xl:`). `app/globals.css`의 `@theme`에서 `xl`을 1200px로 바꿨습니다.
+
+## 실행 방법
+
+### 1. 백엔드 실행 (미션 6, 포트 3000)
 
 ```shell
-git clone https://github.com/seoyong-lee/codeit-fullstack-panda-market-articles.git
-cd codeit-fullstack-panda-market-articles
-npm install
-npm run dev    # http://localhost:3000
+npm run db:up   # PostgreSQL 컨테이너 실행 (Docker 필요)
+npm run dev     # http://localhost:3000
 ```
 
-## 들어 있는 것
+### 2. 프론트엔드 실행 (포트 3001)
+
+```shell
+npm install
+npm run dev     # http://localhost:3001
+```
+
+브라우저에서 http://localhost:3001/articles 를 엽니다.
+
+### 환경 변수 (선택)
+
+| 이름 | 기본값 | 설명 |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_URL` | `http://localhost:3000/api` | 백엔드 API 주소 |
+| `NEXT_PUBLIC_USE_MOCK` | (없음) | `true`면 백엔드 없이 목 데이터 사용 |
+
+## 사용한 백엔드 API
+
+| 기능 | API |
+| --- | --- |
+| 게시글 목록 | `GET /api/articles?offset=&limit=&orderBy=recent&keyword=` |
+| 게시글 등록·조회·수정·삭제 | `POST /api/articles`, `GET·PATCH·DELETE /api/articles/:id` |
+| 댓글 목록·등록 | `GET /api/articles/:id/comments?cursor=&limit=`, `POST /api/articles/:id/comments` |
+| 댓글 수정·삭제 | `PATCH·DELETE /api/comments/:id` |
+
+## 폴더 구조
 
 ```
 app/
-  layout.jsx      기본 레이아웃
-  page.jsx        기본 메인 페이지
+  layout.jsx                 Header·Footer 공통 레이아웃
+  globals.css                Tailwind와 반응형 기준
+  articles/
+    page.jsx                 게시글 목록
+    new/page.jsx             게시글 등록
+    [id]/page.jsx            게시글 상세 + 댓글
+    [id]/edit/page.jsx       게시글 수정
+    actions.js               Server Action (게시글·댓글 등록·수정·삭제)
+components/                  Header, Footer, 게시글·댓글 컴포넌트, 공용 ⋮ 메뉴(KebabMenu)
 lib/
-  api.js          API 함수. 지금은 fetch 대신 목 데이터를 쓴다
-  mock.js         목 데이터와, 서버 동작을 흉내 내는 함수
-public/images/    목 데이터가 쓰는 게시글 이미지
+  api.js                     백엔드 API 함수 (목 데이터 전환 포함)
+  articleMeta.js             임의 닉네임·좋아요, 날짜·상대 시간, 정렬 항목
+  mock.js                    목 데이터 (강사님 시작 코드)
 ```
 
-## API 함수
+## 아직 하지 않은 것
 
-| 함수 | 대응하는 API | 돌려주는 값 |
-| --- | --- | --- |
-| `getArticles({ page, pageSize, orderBy, keyword })` | `GET /articles` | `{ totalCount, list }` |
-| `getArticle(id)` | `GET /articles/{articleId}` | 게시글. 없으면 `null` |
-| `postArticle({ title, content })` | `POST /articles` | 등록한 게시글 |
-| `getArticleComments(articleId, limit)` | `GET /articles/{articleId}/comments` | 댓글 배열 |
-| `postArticleComment(articleId, { content })` | `POST /articles/{articleId}/comments` | 등록한 댓글 |
-
-- `getArticles`의 인자는 모두 생략할 수 있습니다. 기본값은 `page` 1, `pageSize` 10, `orderBy` `'recent'`입니다.
-- `orderBy`는 `'recent'`(최신순) 또는 `'like'`(좋아요순)입니다.
-- `keyword`는 제목과 내용에서 찾습니다.
-- 요청이 실패하면 한글 메시지를 담은 `Error`를 던집니다.
-
-## 목 데이터
-
-`lib/mock.js`에는 시안에 나온 내용으로 만든 게시글 7개와 댓글 3개가 있습니다.
-
-- 목 데이터는 서버 메모리에만 있습니다. 새로 등록한 글과 댓글은 개발 서버를 다시 켜면 사라집니다.
-- `postArticle`, `postArticleComment`는 서버(서버 컴포넌트·서버 액션)에서 불러야 목록에 반영됩니다. 클라이언트 컴포넌트에서 부르면 응답은 받지만 서버의 데이터에는 남지 않습니다.
-- 목 API에는 로그인이 없어서 작성자가 `총명한판다`로 고정됩니다.
-- 게시글 이미지는 `public/images`의 그림을 씁니다. 실제 API는 `https` 주소를 줍니다.
-
-## 목 데이터에서 실제 API로 바꾸기
-
-`lib/api.js`의 함수마다 `TODO` 주석이 있습니다. 목 데이터를 쓰는 줄을 지우고 주석 처리한 `fetch` 줄을 되살립니다.
-
-```js
-export async function getArticles({ page = 1, pageSize = 10, orderBy = 'recent', keyword = '' } = {}) {
-  const query = new URLSearchParams({ page, pageSize, orderBy, keyword });
-  const res = await fetch(`${BASE_URL}/articles?${query}`); // 주석 해제
-  // const res = Response.json(getMockArticles(query));     // 이 줄 삭제
-
-  if (!res.ok) throw new Error('게시글 목록을 불러오지 못했습니다.');
-  return res.json();
-}
-```
-
-`Response.json(데이터)`는 `fetch`가 돌려주는 것과 같은 `Response` 객체를 만듭니다. 그래서 `res.ok`, `res.status`, `res.json()`을 다루는 아래쪽 코드는 그대로 둡니다.
-
-- 미션 6에서 직접 만든 서버에 연결하려면 `BASE_URL`을 내 서버 주소(예: `http://localhost:4000`)로 바꿉니다.
-- 판다마켓 API에서 글과 댓글을 등록하려면 로그인 토큰(`Authorization` 헤더)이 필요합니다. 조회는 토큰 없이 됩니다.
+- (심화, 생략 가능) 기존 React 프로젝트의 홈·중고마켓 페이지를 Next.js로 옮기는 마이그레이션
