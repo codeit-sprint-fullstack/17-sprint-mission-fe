@@ -30,7 +30,7 @@ function SearchForm({ initialKeyword, onSubmit }) {
   };
 
   return (
-    <form className="search-form" role="search" onSubmit={handleSubmit}>
+    <form className="search-form market-search" role="search" onSubmit={handleSubmit}>
       <span className="search-icon" aria-hidden="true">
         <SearchIcon size={20} />
       </span>
@@ -190,25 +190,23 @@ export default function ProductsPage() {
       </section>
 
       <section className="list-section" aria-labelledby="products-heading">
-        <div className="list-header">
-          <h2 id="products-heading" className="section-title">
-            판매 중인 상품
-          </h2>
-          <div className="list-header-actions">
+        <div className="market-toolbar">
+          <div className="market-toolbar-title">
+            <h2 id="products-heading" className="section-title market-title">
+              판매 중인 상품
+            </h2>
             {isRefreshing ? (
-              <span className="refresh-indicator" role="status">
+              <span className="refresh-indicator market-refresh" role="status">
                 불러오는 중...
               </span>
             ) : null}
-            <Link href="/items/new" className="btn btn-primary write-button">
-              상품 등록하기
-            </Link>
           </div>
-        </div>
-
-        <div className="list-controls">
           <SearchForm key={keyword} initialKeyword={keyword} onSubmit={handleSearchSubmit} />
+          <Link href="/items/new" className="btn btn-primary market-register">
+            상품 등록하기
+          </Link>
           <SortDropdown
+            className="market-sort"
             value={orderBy}
             options={PRODUCT_SORT_OPTIONS}
             onChange={handleSortChange}

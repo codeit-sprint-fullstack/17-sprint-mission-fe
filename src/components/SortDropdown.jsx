@@ -13,7 +13,7 @@ export const PRODUCT_SORT_OPTIONS = [
   { value: 'favorite', label: '좋아요순' },
 ];
 
-export default function SortDropdown({ value, onChange, options = SORT_OPTIONS }) {
+export default function SortDropdown({ value, onChange, options = SORT_OPTIONS, className }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
   const current = options.find((option) => option.value === value) || options[0];
@@ -42,7 +42,7 @@ export default function SortDropdown({ value, onChange, options = SORT_OPTIONS }
   };
 
   return (
-    <div className="sort-control" ref={containerRef}>
+    <div className={`sort-control${className ? ` ${className}` : ''}`} ref={containerRef}>
       <button
         type="button"
         className="sort-toggle"

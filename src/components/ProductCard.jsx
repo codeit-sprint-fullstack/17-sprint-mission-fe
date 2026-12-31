@@ -32,7 +32,6 @@ export default function ProductCard({ product: rawProduct, variant = 'default' }
       onFocus={prefetchDetail}
     >
       <div className="product-card-image">
-        {variant === 'best' ? <span className="product-best-badge">Best</span> : null}
         <ImageWithFallback
           src={getProductImage(product)}
           fallback={DEFAULT_PRODUCT_IMAGE}

@@ -1733,6 +1733,103 @@ img {
   padding: 40px 0 72px;
 }
 
+/* 판매 중인 상품 툴바 — PC: 제목 + (검색창·상품 등록하기·정렬) 한 줄 */
+.market-toolbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 325px auto auto;
+  grid-template-areas: 'title title search register sort';
+  align-items: center;
+  column-gap: 12px;
+  margin-bottom: 24px;
+}
+
+.market-toolbar-title {
+  grid-area: title;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.market-title {
+  margin: 0;
+  color: var(--ink-strong);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.market-refresh {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 9999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.market-toolbar .market-search {
+  grid-area: search;
+  width: 100%;
+  height: 42px;
+  padding: 0 20px;
+  gap: 16px;
+}
+
+.market-toolbar .market-register {
+  grid-area: register;
+  height: 42px;
+  padding: 0 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.market-toolbar .market-sort {
+  grid-area: sort;
+}
+
+.market-sort .sort-toggle {
+  width: 130px;
+  height: 42px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.market-sort .sort-menu {
+  top: calc(100% + 8px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px rgb(17 24 39 / 8%);
+}
+
+.market-sort .sort-menu li + li {
+  border-top: 1px solid var(--line);
+}
+
+.market-sort .sort-option {
+  min-height: 41px;
+}
+
+.market-sort .sort-option:hover {
+  background: #f9fafb;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.market-sort .sort-menu li[aria-selected='true'] .sort-option {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1773,28 +1870,11 @@ img {
   object-fit: cover;
 }
 
-.product-best-badge {
-  position: absolute;
-  top: 0;
-  left: 16px;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding: 0 16px;
-  border-radius: 0 0 12px 12px;
-  background: var(--blue);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-}
-
 .product-card-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 12px 4px 0;
+  gap: 6px;
+  padding: 16px 0 0;
   min-width: 0;
 }
 
@@ -1802,7 +1882,7 @@ img {
   margin: 0;
   overflow: hidden;
   color: var(--ink);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
   text-overflow: ellipsis;
@@ -1823,7 +1903,7 @@ img {
   gap: 4px;
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -2358,6 +2438,16 @@ img {
     padding-top: 32px;
   }
 
+  .market-toolbar {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: 'title search register sort';
+  }
+
+  .market-toolbar .market-search {
+    width: auto;
+    min-width: 0;
+  }
+
   .product-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
@@ -2589,29 +2679,63 @@ img {
     padding: 24px 0 48px;
   }
 
-  .product-grid,
-  .product-grid-best {
+  /* Mobile: 1줄 제목 + 상품 등록하기, 2줄 검색창 + 정렬 아이콘 버튼 */
+  .market-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'title register'
+      'search sort';
+    row-gap: 12px;
+    column-gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .market-title {
+    font-size: 18px;
+  }
+
+  .market-toolbar-title {
+    gap: 6px;
+  }
+
+  .market-refresh {
+    height: 20px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+
+  .market-toolbar .market-register {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .market-toolbar .market-search {
+    height: 42px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .market-sort .sort-toggle {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  /* Mobile: 베스트 상품 1열, 판매 중인 상품 2열 */
+  .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
 
+  .product-grid-best {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
   .product-card-info {
-    padding: 10px 2px 0;
-  }
-
-  .product-card-name {
-    font-size: 14px;
-  }
-
-  .product-card-price {
-    font-size: 15px;
-  }
-
-  .product-best-badge {
-    left: 10px;
-    height: 24px;
-    padding: 0 12px;
-    font-size: 11px;
+    padding: 12px 0 0;
   }
 
   .product-detail-main {
