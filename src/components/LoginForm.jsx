@@ -78,14 +78,16 @@ export default function LoginForm() {
   const canSubmit = isValid && !submitting;
 
   return (
-    <main className="auth-page">
+    <main className="auth-page" aria-labelledby="login-title">
       <div className="auth-card">
         <Link href="/items" className="auth-logo" aria-label="판다마켓 홈">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/panda-face.svg" alt="" />
+          <img src="/images/panda-logo.svg" alt="" />
           <span>판다마켓</span>
         </Link>
-        <h1 className="visually-hidden">로그인</h1>
+        <h1 className="visually-hidden" id="login-title">
+          로그인
+        </h1>
 
         <form className="auth-form" onSubmit={onSubmit} noValidate>
           <div className={`field${errors.email ? ' has-error' : ''}`} data-field="email">

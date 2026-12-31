@@ -245,7 +245,7 @@ export function UserIcon({ size = 20, className }) {
   );
 }
 
-/* 비밀번호가 보일 때: 사선 없는 눈 아이콘 */
+/* 비밀번호가 보일 때: 사선 없는 눈 아이콘 (mission2-pr-update zip login.html·signup.html SVG와 동일) */
 export function EyeIcon({ size = 20, className }) {
   return (
     <svg
@@ -255,13 +255,13 @@ export function EyeIcon({ size = 20, className }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" />
-      <circle cx="12" cy="12" r="2.8" />
+      <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" />
+      <circle cx="12" cy="12" r="2.7" />
     </svg>
   );
 }
@@ -276,15 +276,14 @@ export function EyeOffIcon({ size = 20, className }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M2.5 12s3.5-6.5 9.5-6.5c1.4 0 2.6.3 3.7.8" />
-      <path d="M21.5 12s-3.5 6.5-9.5 6.5c-1.4 0-2.6-.3-3.7-.8" />
-      <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
-      <path d="m4 4 16 16" />
+      <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" />
+      <circle cx="12" cy="12" r="2.7" />
+      <path className="eye-slash" d="M4 4 20 20" strokeWidth="2.2" />
     </svg>
   );
 }

@@ -59,14 +59,16 @@ export default function SignupForm() {
   const canSubmit = isValid && !submitting;
 
   return (
-    <main className="auth-page signup-page">
+    <main className="auth-page signup-page" aria-labelledby="signup-title">
       <div className="auth-card">
         <Link href="/items" className="auth-logo" aria-label="판다마켓 홈">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/panda-face.svg" alt="" />
+          <img src="/images/panda-logo.svg" alt="" />
           <span>판다마켓</span>
         </Link>
-        <h1 className="visually-hidden">회원가입</h1>
+        <h1 className="visually-hidden" id="signup-title">
+          회원가입
+        </h1>
 
         <form className="auth-form" onSubmit={onSubmit} noValidate>
           <div className={`field${errors.email ? ' has-error' : ''}`} data-field="email">
