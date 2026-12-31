@@ -1,14 +1,6 @@
-import { Suspense } from 'react';
-import LoginForm from '@/components/LoginForm';
+import { redirect } from 'next/navigation';
 
-export const metadata = {
-  title: '로그인 | 판다마켓',
-};
-
-export default function Page() {
-  return (
-    <Suspense fallback={<main className="auth-page" />}>
-      <LoginForm />
-    </Suspense>
-  );
+// 스프린트 미션 7의 /login 경로는 /signin으로 이동한다.
+export default function LoginRedirectPage() {
+  redirect('/signin');
 }

@@ -1,26 +1,61 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { useQueryClient } from '@tanstack/react-query';
+import { useEffect, useRef, useState } from 'react';
+import { useMe } from '@/hooks/useUser';
 import { clearAuth } from '@/lib/auth';
 import { resolveAvatarImage } from '@/lib/format';
-import { useAuthUser } from '@/lib/useAuth';
+import { useAuthUser, useIsLoggedIn } from '@/lib/useAuth';
 import ImageWithFallback from './ImageWithFallback';
+import { ChevronDownIcon } from './Icons';
 
 export default function Header() {
-  const pathname = usePathname();
-  const user = useAuthUser();
+  const pathname = usePathname() || '';
+  const router = useRouter();
+  const queryClient = useQueryClient();
+  const loggedIn = useIsLoggedIn();
+  const storedUser = useAuthUser();
+  // 인가된 경우 GET /users/me로 최신 유저 정보를 가져온다.
+  const { data: me } = useMe();
+  const user = me || storedUser;
 
-  const nextPath = pathname && !pathname.startsWith('/login') && !pathname.startsWith('/signup')
-    ? pathname
-    : '/boards';
-  const loginHref = `/login?next=${encodeURIComponent(nextPath)}`;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const handlePointerDown = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) setMenuOpen(false);
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [menuOpen]);
+
+  const handleLogout = () => {
+    setMenuOpen(false);
+    clearAuth();
+    // 로그인 사용자 기준으로 캐시된 데이터(내 정보, 좋아요 상태 등)를 비운다.
+    queryClient.clear();
+    router.push('/items');
+  };
+
+  const isBoardActive = pathname.startsWith('/boards') || pathname === '/addboard';
+  const isMarketActive = pathname.startsWith('/items');
 
   return (
     <header className="site-header">
       <div className="header-inner">
         <div className="header-start">
-          <Link href="/boards" className="brand" aria-label="판다마켓 홈">
+          <Link href="/items" className="brand" aria-label="판다마켓 홈">
             <ImageWithFallback
               className="brand-logo"
               src="/images/logo.svg"
@@ -35,35 +70,66 @@ export default function Header() {
           <nav className="primary-nav" aria-label="주요 메뉴">
             <Link
               href="/boards"
-              className={pathname && pathname.startsWith('/boards') ? 'active' : undefined}
-              aria-current={pathname && pathname.startsWith('/boards') ? 'page' : undefined}
+              className={isBoardActive ? 'active' : undefined}
+              aria-current={isBoardActive ? 'page' : undefined}
             >
               자유게시판
             </Link>
-            <span className="primary-nav-item" aria-disabled="true" title="중고마켓은 준비 중이에요">
+            <Link
+              href="/items"
+              className={isMarketActive ? 'active' : undefined}
+              aria-current={isMarketActive ? 'page' : undefined}
+            >
               중고마켓
-            </span>
+            </Link>
           </nav>
         </div>
+
         <div className="header-actions">
-          {user ? (
-            <div className="user-menu">
-              <span className="user-avatar" aria-hidden="true">
-                <ImageWithFallback
-                  src={resolveAvatarImage(user.image)}
-                  fallback="/images/default-avatar.svg"
-                  alt=""
-                  width="32"
-                  height="32"
-                />
-              </span>
-              <span className="user-nickname">{user.nickname || '회원'}</span>
-              <button type="button" className="btn btn-ghost btn-small" onClick={clearAuth}>
-                로그아웃
+          {loggedIn ? (
+            <div className="user-menu" ref={menuRef}>
+              <button
+                type="button"
+                className="user-menu-toggle"
+                onClick={() => setMenuOpen((prev) => !prev)}
+                aria-haspopup="menu"
+                aria-expanded={menuOpen}
+                aria-label={`${user?.nickname || '회원'} 프로필 메뉴`}
+              >
+                <span className="user-avatar" aria-hidden="true">
+                  <ImageWithFallback
+                    src={resolveAvatarImage(user?.image)}
+                    fallback="/images/default-avatar.svg"
+                    alt=""
+                    width="32"
+                    height="32"
+                  />
+                </span>
+                <span className="user-nickname">{user?.nickname || '회원'}</span>
+                <ChevronDownIcon className="user-menu-chevron" size={16} />
               </button>
+
+              {menuOpen ? (
+                <ul className="user-dropdown" role="menu" aria-label="내 정보 메뉴">
+                  <li className="user-dropdown-profile" role="none">
+                    <span className="user-dropdown-name">{user?.nickname || '회원'}</span>
+                    <span className="user-dropdown-desc">판다마켓 회원</span>
+                  </li>
+                  <li role="none">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className="user-dropdown-item"
+                      onClick={handleLogout}
+                    >
+                      로그아웃
+                    </button>
+                  </li>
+                </ul>
+              ) : null}
             </div>
           ) : (
-            <Link href={loginHref} className="btn btn-primary login-button">
+            <Link href="/signin" className="btn btn-primary login-button">
               로그인
             </Link>
           )}

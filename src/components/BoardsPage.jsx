@@ -2,16 +2,24 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useState } from 'react';
+import {
+  ARTICLE_PAGE_SIZE,
+  BEST_ARTICLE_PAGE_SIZE,
+  useArticles,
+  useBestArticles,
+} from '@/hooks/useArticles';
+import { getErrorMessage } from '@/lib/api';
 import { getArticles } from '@/lib/articles';
+import { queryKeys } from '@/lib/queryKeys';
+import { STALE_TIME } from '@/lib/queryClient';
 import ArticleCard from './ArticleCard';
 import BestArticleCard from './BestArticleCard';
 import Pagination from './Pagination';
 import SortDropdown from './SortDropdown';
 import { SearchIcon } from './Icons';
 
-const PAGE_SIZE = 10;
-const BEST_PAGE_SIZE = 3;
 const VALID_ORDER_BY = ['recent', 'like'];
 
 function SearchForm({ initialKeyword, onSubmit }) {
@@ -71,6 +79,7 @@ export default function BoardsPage() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const queryClient = useQueryClient();
 
   const orderByParam = searchParams.get('orderBy');
   const orderBy = VALID_ORDER_BY.includes(orderByParam) ? orderByParam : 'recent';
@@ -78,14 +87,12 @@ export default function BoardsPage() {
   const pageParam = Number.parseInt(searchParams.get('page') || '1', 10);
   const page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
 
-  const [bestState, setBestState] = useState({ status: 'loading', articles: [], error: '' });
-
-  const requestKey = `${orderBy}|${keyword}|${page}`;
-  const [listState, setListState] = useState({
-    key: null,
-    articles: [],
-    totalCount: 0,
-    error: '',
+  const bestQuery = useBestArticles();
+  const listQuery = useArticles({
+    page,
+    pageSize: ARTICLE_PAGE_SIZE,
+    orderBy,
+    keyword,
   });
 
   const updateQuery = useCallback(
@@ -101,69 +108,26 @@ export default function BoardsPage() {
     [pathname, router, searchParams],
   );
 
-  useEffect(() => {
-    let cancelled = false;
-    getArticles({ page: 1, pageSize: BEST_PAGE_SIZE, orderBy: 'recent' })
-      .then((data) => {
-        if (cancelled) return;
-        setBestState({
-          status: 'ready',
-          articles: Array.isArray(data?.list) ? data.list : [],
-          error: '',
-        });
-      })
-      .catch((error) => {
-        if (cancelled) return;
-        setBestState({
-          status: 'error',
-          articles: [],
-          error: error?.message || '베스트 게시글을 불러오지 못했어요.',
-        });
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const articles = Array.isArray(listQuery.data?.list) ? listQuery.data.list : [];
+  const totalCount =
+    typeof listQuery.data?.totalCount === 'number' && Number.isFinite(listQuery.data.totalCount)
+      ? listQuery.data.totalCount
+      : articles.length;
+  const totalPages = Math.max(1, Math.ceil(totalCount / ARTICLE_PAGE_SIZE));
 
   useEffect(() => {
-    let cancelled = false;
-    getArticles({ page, pageSize: PAGE_SIZE, orderBy, keyword })
-      .then((data) => {
-        if (cancelled) return;
-        const list = Array.isArray(data?.list) ? data.list : [];
-        const total =
-          typeof data?.totalCount === 'number' && Number.isFinite(data.totalCount)
-            ? data.totalCount
-            : list.length;
-        setListState({ key: requestKey, articles: list, totalCount: total, error: '' });
+    if (!listQuery.data) return;
+    const maxPage = Math.max(1, Math.ceil(totalCount / ARTICLE_PAGE_SIZE));
+    if (page > maxPage) {
+      const params = new URLSearchParams(searchParams.toString());
+      if (maxPage === 1) params.delete('page');
+      else params.set('page', String(maxPage));
+      const queryString = params.toString();
+      router.replace(queryString ? `${pathname}?${queryString}` : pathname, { scroll: false });
+    }
+  }, [listQuery.data, page, totalCount, pathname, router, searchParams]);
 
-        const maxPage = Math.max(1, Math.ceil(total / PAGE_SIZE));
-        if (page > maxPage) {
-          const params = new URLSearchParams(window.location.search);
-          if (maxPage === 1) params.delete('page');
-          else params.set('page', String(maxPage));
-          const queryString = params.toString();
-          router.replace(queryString ? `${pathname}?${queryString}` : pathname, { scroll: false });
-        }
-      })
-      .catch((error) => {
-        if (cancelled) return;
-        setListState({
-          key: requestKey,
-          articles: [],
-          totalCount: 0,
-          error: error?.message || '게시글을 불러오지 못했어요.',
-        });
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [orderBy, keyword, page, requestKey, router, pathname]);
-
-  const listLoading = listState.key !== requestKey;
-  const articles = listState.articles;
-  const totalCount = listState.totalCount;
-  const totalPages = Math.max(1, Math.ceil((listLoading ? 0 : totalCount) / PAGE_SIZE));
+  const bestArticles = Array.isArray(bestQuery.data?.list) ? bestQuery.data.list : [];
 
   const handleSearchSubmit = (nextKeyword) => {
     updateQuery({ keyword: nextKeyword, page: undefined });
@@ -181,6 +145,19 @@ export default function BoardsPage() {
     }
   };
 
+  // 페이지 버튼에 호버/포커스하면 다음 페이지 게시글 목록을 미리 받아 둔다(Prefetching).
+  const prefetchPage = (targetPage) => {
+    if (targetPage < 1 || targetPage > totalPages || targetPage === page) return;
+    const params = { page: targetPage, pageSize: ARTICLE_PAGE_SIZE, orderBy, keyword };
+    queryClient.prefetchQuery({
+      queryKey: queryKeys.articles.list(params),
+      queryFn: () => getArticles(params),
+      staleTime: STALE_TIME.short,
+    });
+  };
+
+  const isRefreshing = listQuery.isFetching && !listQuery.isPending;
+
   return (
     <main className="boards-main">
       <h1 className="visually-hidden">판다마켓 자유게시판</h1>
@@ -189,17 +166,17 @@ export default function BoardsPage() {
         <h2 id="best-heading" className="section-title">
           베스트 게시글
         </h2>
-        {bestState.status === 'loading' ? (
+        {bestQuery.isPending ? (
           <BestSkeleton />
-        ) : bestState.status === 'error' ? (
+        ) : bestQuery.isError ? (
           <p className="state-message error-message" role="alert">
-            {bestState.error}
+            {getErrorMessage(bestQuery.error, '베스트 게시글을 불러오지 못했어요.')}
           </p>
-        ) : bestState.articles.length === 0 ? (
+        ) : bestArticles.length === 0 ? (
           <p className="state-message">아직 베스트 게시글이 없어요.</p>
         ) : (
           <div className="best-grid">
-            {bestState.articles.map((article) => (
+            {bestArticles.map((article) => (
               <BestArticleCard key={article.id} article={article} />
             ))}
           </div>
@@ -211,9 +188,16 @@ export default function BoardsPage() {
           <h2 id="list-heading" className="section-title">
             게시글
           </h2>
-          <Link href="/addboard" className="btn btn-primary write-button">
-            글쓰기
-          </Link>
+          <div className="list-header-actions">
+            {isRefreshing ? (
+              <span className="refresh-indicator" role="status">
+                불러오는 중...
+              </span>
+            ) : null}
+            <Link href="/addboard" className="btn btn-primary write-button">
+              글쓰기
+            </Link>
+          </div>
         </div>
 
         <div className="list-controls">
@@ -221,12 +205,21 @@ export default function BoardsPage() {
           <SortDropdown value={orderBy} onChange={handleSortChange} />
         </div>
 
-        {listLoading ? (
+        {listQuery.isPending ? (
           <ListSkeleton />
-        ) : listState.error ? (
-          <p className="state-message error-message" role="alert">
-            {listState.error}
-          </p>
+        ) : listQuery.isError ? (
+          <div className="state-block">
+            <p className="state-message error-message" role="alert">
+              {getErrorMessage(listQuery.error, '게시글을 불러오지 못했어요.')}
+            </p>
+            <button
+              type="button"
+              className="btn btn-secondary btn-small"
+              onClick={() => listQuery.refetch()}
+            >
+              다시 시도
+            </button>
+          </div>
         ) : articles.length === 0 ? (
           <p className="state-message">
             {keyword
@@ -234,14 +227,19 @@ export default function BoardsPage() {
               : '아직 게시글이 없어요. 첫 게시글을 작성해보세요!'}
           </p>
         ) : (
-          <div className="article-list">
+          <div className="article-list" aria-busy={listQuery.isFetching}>
             {articles.map((article) => (
               <ArticleCard key={article.id} article={article} />
             ))}
           </div>
         )}
 
-        <Pagination page={page} totalPages={totalPages} onChange={handlePageChange} />
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          onChange={handlePageChange}
+          onPrefetchPage={prefetchPage}
+        />
       </section>
     </main>
   );

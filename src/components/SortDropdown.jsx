@@ -8,10 +8,15 @@ export const SORT_OPTIONS = [
   { value: 'like', label: '좋아요순' },
 ];
 
-export default function SortDropdown({ value, onChange }) {
+export const PRODUCT_SORT_OPTIONS = [
+  { value: 'recent', label: '최신순' },
+  { value: 'favorite', label: '좋아요순' },
+];
+
+export default function SortDropdown({ value, onChange, options = SORT_OPTIONS }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
-  const current = SORT_OPTIONS.find((option) => option.value === value) || SORT_OPTIONS[0];
+  const current = options.find((option) => option.value === value) || options[0];
 
   useEffect(() => {
     if (!open) return undefined;
@@ -52,7 +57,7 @@ export default function SortDropdown({ value, onChange }) {
       </button>
       {open && (
         <ul className="sort-menu" role="listbox" aria-label="정렬 기준">
-          {SORT_OPTIONS.map((option) => (
+          {options.map((option) => (
             <li key={option.value} role="option" aria-selected={option.value === value}>
               <button
                 type="button"

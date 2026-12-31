@@ -1,4 +1,5 @@
 export const DEFAULT_ARTICLE_IMAGE = '/images/default-article.svg';
+export const DEFAULT_PRODUCT_IMAGE = '/images/default-product.svg';
 export const DEFAULT_AVATAR_IMAGE = '/images/default-avatar.svg';
 export const FALLBACK_NICKNAME = '판다유저';
 export const FALLBACK_LIKE_COUNT = 0;
@@ -103,6 +104,47 @@ export function normalizeArticle(raw) {
     likeCount: getLikeCount(pickFirst(raw.likeCount, raw.like_count, raw.likes, raw.favoriteCount)),
     createdAt: getCreatedAt(raw),
     writer: getArticleWriter(raw),
+  };
+}
+
+export function formatPrice(value) {
+  const number = typeof value === 'number' ? value : Number(value);
+  if (!Number.isFinite(number)) return '0';
+  return Math.round(number).toLocaleString('ko-KR');
+}
+
+export function resolveProductImage(image) {
+  if (typeof image === 'string' && image.trim()) return image.trim();
+  return DEFAULT_PRODUCT_IMAGE;
+}
+
+export function getProductImage(product) {
+  if (!product || typeof product !== 'object') return DEFAULT_PRODUCT_IMAGE;
+  const images = Array.isArray(product.images) ? product.images : [];
+  return resolveProductImage(images[0]);
+}
+
+export function normalizeProduct(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const images = Array.isArray(raw.images) ? raw.images.filter((src) => typeof src === 'string' && src.trim()) : [];
+  const tags = Array.isArray(raw.tags) ? raw.tags.filter((tag) => typeof tag === 'string' && tag.trim()) : [];
+  const price = typeof raw.price === 'number' ? raw.price : Number(raw.price);
+  const favoriteCount =
+    typeof raw.favoriteCount === 'number' && Number.isFinite(raw.favoriteCount) ? raw.favoriteCount : 0;
+  return {
+    ...raw,
+    id: getItemId(raw),
+    name: typeof raw.name === 'string' && raw.name.trim() ? raw.name : '이름 없는 상품',
+    description: typeof raw.description === 'string' ? raw.description : '',
+    price: Number.isFinite(price) ? price : 0,
+    tags,
+    images,
+    favoriteCount,
+    isFavorite: Boolean(raw.isFavorite),
+    ownerId: raw.ownerId,
+    ownerNickname:
+      typeof raw.ownerNickname === 'string' && raw.ownerNickname.trim() ? raw.ownerNickname : '',
+    createdAt: getCreatedAt(raw),
   };
 }
 

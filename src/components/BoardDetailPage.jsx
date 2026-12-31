@@ -2,15 +2,17 @@
 
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
-  createComment,
-  deleteArticle,
-  deleteComment,
-  getArticle,
-  getComments,
-  updateComment,
-} from '@/lib/articles';
+  useArticle,
+  useArticleComments,
+  useCreateArticleComment,
+  useDeleteArticle,
+  useDeleteArticleComment,
+  useUpdateArticleComment,
+} from '@/hooks/useArticles';
+import { useMe } from '@/hooks/useUser';
+import { getErrorMessage } from '@/lib/api';
 import { clearAuth, getAccessToken } from '@/lib/auth';
 import {
   DEFAULT_ARTICLE_IMAGE,
@@ -29,119 +31,86 @@ import ImageWithFallback from './ImageWithFallback';
 import KebabMenu from './KebabMenu';
 import { ArrowLeftIcon, EmptyCommentIcon, HeartIcon } from './Icons';
 
-const COMMENT_LIMIT = 10;
-
 export default function BoardDetailPage() {
   const router = useRouter();
   const params = useParams();
   const articleId = params?.id;
-  const currentUser = useAuthUser();
 
-  const [articleState, setArticleState] = useState({ key: null, article: null, error: '' });
-  const [deletingArticle, setDeletingArticle] = useState(false);
+  const storedUser = useAuthUser();
+  const { data: me } = useMe();
+  const currentUser = me || storedUser;
+  const currentUserId = currentUser ? getItemId(currentUser) : undefined;
+
+  const articleQuery = useArticle(articleId);
+  const commentsQuery = useArticleComments(articleId);
+
+  const deleteArticleMutation = useDeleteArticle(articleId);
+  const createCommentMutation = useCreateArticleComment(articleId);
+  const updateCommentMutation = useUpdateArticleComment(articleId);
+  const deleteCommentMutation = useDeleteArticleComment(articleId);
+
   const [actionError, setActionError] = useState('');
   const [actionNeedsLogin, setActionNeedsLogin] = useState(false);
 
-  const [comments, setComments] = useState([]);
-  const [commentsLoading, setCommentsLoading] = useState(true);
-  const [commentsError, setCommentsError] = useState('');
-  const [nextCursor, setNextCursor] = useState(null);
-  const [loadingMore, setLoadingMore] = useState(false);
-
   const [commentInput, setCommentInput] = useState('');
-  const [commentSubmitting, setCommentSubmitting] = useState(false);
   const [commentError, setCommentError] = useState('');
   const [commentNeedsLogin, setCommentNeedsLogin] = useState(false);
 
-  const loginHref = `/login?next=${encodeURIComponent(`/boards/${articleId || ''}`)}`;
+  const loginHref = '/signin';
 
-  const fetchFirstComments = useCallback(async (id) => {
-    setCommentsLoading(true);
-    setCommentsError('');
-    try {
-      const data = await getComments(id, { limit: COMMENT_LIMIT });
-      const list = Array.isArray(data?.list) ? data.list : [];
-      setComments(list.map(normalizeComment).filter(Boolean));
-      setNextCursor(data?.nextCursor ?? null);
-    } catch (error) {
-      setComments([]);
-      setNextCursor(null);
-      setCommentsError(error?.message || '댓글을 불러오지 못했어요.');
-    } finally {
-      setCommentsLoading(false);
-    }
-  }, []);
+  if (articleQuery.isPending) {
+    return (
+      <main className="detail-main">
+        <p className="state-message">게시글을 불러오는 중이에요...</p>
+      </main>
+    );
+  }
 
-  useEffect(() => {
-    if (!articleId) return undefined;
-    let cancelled = false;
-    getArticle(articleId)
-      .then((data) => {
-        if (cancelled) return;
-        const normalized = normalizeArticle(data);
-        setArticleState({ key: articleId, article: normalized, error: '' });
-        if (normalized) fetchFirstComments(articleId);
-      })
-      .catch((error) => {
-        if (cancelled) return;
-        setArticleState({
-          key: articleId,
-          article: null,
-          error: error?.message || '게시글을 불러오지 못했어요.',
-        });
-        setCommentsLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [articleId, fetchFirstComments]);
+  const article = normalizeArticle(articleQuery.data);
 
-  const loading = articleState.key !== articleId;
-  const article = articleState.article;
-  const loadError = articleState.error;
+  if (articleQuery.isError || !article) {
+    return (
+      <main className="detail-main">
+        <div className="state-block">
+          <p className="state-message error-message" role="alert">
+            {articleQuery.error?.status === 404
+              ? '게시글을 찾을 수 없어요.'
+              : getErrorMessage(articleQuery.error, '게시글을 불러오지 못했어요.')}
+          </p>
+          <Link href="/boards" className="btn btn-secondary">
+            목록으로 돌아가기
+          </Link>
+        </div>
+      </main>
+    );
+  }
 
-  const handleLoadMoreComments = async () => {
-    if (nextCursor === null || nextCursor === undefined || loadingMore) return;
-    setLoadingMore(true);
-    setCommentsError('');
-    try {
-      const data = await getComments(articleId, { limit: COMMENT_LIMIT, cursor: nextCursor });
-      const incoming = (Array.isArray(data?.list) ? data.list : [])
-        .map(normalizeComment)
-        .filter(Boolean);
-      setComments((prev) => {
-        const existingIds = new Set(prev.map((item) => item.id));
-        return [...prev, ...incoming.filter((item) => !existingIds.has(item.id))];
-      });
-      setNextCursor(data?.nextCursor ?? null);
-    } catch (error) {
-      setCommentsError(error?.message || '댓글을 더 불러오지 못했어요.');
-    } finally {
-      setLoadingMore(false);
-    }
-  };
+  const commentPages = commentsQuery.data?.pages ?? [];
+  const seenCommentIds = new Set();
+  const comments = [];
+  commentPages.forEach((page) => {
+    (Array.isArray(page?.list) ? page.list : []).forEach((raw) => {
+      const comment = normalizeComment(raw);
+      if (comment && !seenCommentIds.has(comment.id)) {
+        seenCommentIds.add(comment.id);
+        comments.push(comment);
+      }
+    });
+  });
 
   const handleCreateComment = async (event) => {
     event.preventDefault();
     const content = commentInput.trim();
-    if (!content || commentSubmitting) return;
+    if (!content || createCommentMutation.isPending) return;
     if (!getAccessToken()) {
       setCommentError('댓글을 등록하려면 로그인이 필요해요.');
       setCommentNeedsLogin(true);
       return;
     }
-    setCommentSubmitting(true);
     setCommentError('');
     setCommentNeedsLogin(false);
     try {
-      const created = normalizeComment(await createComment(articleId, content));
-      if (created && created.id !== undefined) {
-        setComments((prev) =>
-          prev.some((item) => item.id === created.id) ? prev : [created, ...prev],
-        );
-      } else {
-        await fetchFirstComments(articleId);
-      }
+      await createCommentMutation.mutateAsync(content);
       setCommentInput('');
     } catch (error) {
       if (error?.status === 401) {
@@ -152,35 +121,19 @@ export default function BoardDetailPage() {
         setCommentError(error?.message || '댓글 등록에 실패했어요. 다시 시도해주세요.');
         setCommentNeedsLogin(false);
       }
-    } finally {
-      setCommentSubmitting(false);
     }
   };
 
   const handleUpdateComment = async (commentId, content) => {
-    const raw = await updateComment(commentId, content);
-    const updated = normalizeComment(raw);
-    setComments((prev) =>
-      prev.map((item) => {
-        if (item.id !== commentId) return item;
-        if (updated && updated.id === commentId) return { ...item, ...updated };
-        return { ...item, content };
-      }),
-    );
+    await updateCommentMutation.mutateAsync({ commentId, content });
   };
 
   const handleDeleteComment = async (commentId) => {
-    try {
-      await deleteComment(commentId);
-      setComments((prev) => prev.filter((item) => item.id !== commentId));
-    } catch (error) {
-      if (error?.status === 401) clearAuth();
-      throw error;
-    }
+    await deleteCommentMutation.mutateAsync(commentId);
   };
 
   const handleDeleteArticle = async () => {
-    if (deletingArticle) return;
+    if (deleteArticleMutation.isPending) return;
     if (!getAccessToken()) {
       setActionError('게시글을 삭제하려면 로그인이 필요해요.');
       setActionNeedsLogin(true);
@@ -192,11 +145,10 @@ export default function BoardDetailPage() {
     ) {
       return;
     }
-    setDeletingArticle(true);
     setActionError('');
     setActionNeedsLogin(false);
     try {
-      await deleteArticle(articleId);
+      await deleteArticleMutation.mutateAsync();
       router.push('/boards');
     } catch (error) {
       if (error?.status === 401) {
@@ -207,37 +159,11 @@ export default function BoardDetailPage() {
         setActionError(error?.message || '게시글 삭제에 실패했어요. 다시 시도해주세요.');
         setActionNeedsLogin(false);
       }
-      setDeletingArticle(false);
     }
   };
 
-  if (loading) {
-    return (
-      <main className="detail-main">
-        <p className="state-message">게시글을 불러오는 중이에요...</p>
-      </main>
-    );
-  }
-
-  if (loadError || !article) {
-    return (
-      <main className="detail-main">
-        <div className="state-block">
-          <p className="state-message error-message" role="alert">
-            {loadError || '게시글을 찾을 수 없어요.'}
-          </p>
-          <Link href="/boards" className="btn btn-secondary">
-            목록으로 돌아가기
-          </Link>
-        </div>
-      </main>
-    );
-  }
-
   const writer = article.writer;
-  const canSubmitComment = commentInput.trim().length > 0 && !commentSubmitting;
-  const hasNext = nextCursor !== null && nextCursor !== undefined;
-  const currentUserId = currentUser ? getItemId(currentUser) : undefined;
+  const canSubmitComment = commentInput.trim().length > 0 && !createCommentMutation.isPending;
 
   return (
     <main className="detail-main">
@@ -252,7 +178,7 @@ export default function BoardDetailPage() {
                 key: 'delete',
                 label: '삭제하기',
                 danger: true,
-                disabled: deletingArticle,
+                disabled: deleteArticleMutation.isPending,
                 onClick: handleDeleteArticle,
               },
             ]}
@@ -324,7 +250,7 @@ export default function BoardDetailPage() {
             value={commentInput}
             onChange={(event) => setCommentInput(event.target.value)}
             rows={3}
-            disabled={commentSubmitting}
+            disabled={createCommentMutation.isPending}
           />
           <div className="comment-form-footer">
             {commentError ? (
@@ -343,59 +269,69 @@ export default function BoardDetailPage() {
               <span />
             )}
             <button type="submit" className="btn btn-primary comment-submit" disabled={!canSubmitComment}>
-              {commentSubmitting ? '등록 중...' : '등록'}
+              {createCommentMutation.isPending ? '등록 중...' : '등록'}
             </button>
           </div>
         </form>
 
-        {commentsLoading ? (
+        {commentsQuery.isPending ? (
           <p className="state-message">댓글을 불러오는 중이에요...</p>
+        ) : commentsQuery.isError ? (
+          <div className="state-block">
+            <p className="state-message error-message" role="alert">
+              {getErrorMessage(commentsQuery.error, '댓글을 불러오지 못했어요.')}
+            </p>
+            <button
+              type="button"
+              className="btn btn-secondary btn-small"
+              onClick={() => commentsQuery.refetch()}
+            >
+              다시 시도
+            </button>
+          </div>
+        ) : comments.length === 0 ? (
+          <div className="comment-empty">
+            <EmptyCommentIcon size={76} />
+            <p className="comment-empty-text">
+              아직 댓글이 없어요,
+              <br /> 지금 댓글을 달아보세요!
+            </p>
+          </div>
         ) : (
-          <>
-            {comments.length > 0 ? (
-              <ul className="comment-list">
-                {comments.map((comment) => (
-                  <CommentItem
-                    key={comment.id}
-                    comment={comment}
-                    canManage={
-                      Boolean(currentUserId !== undefined && comment.writer && getItemId(comment.writer) === currentUserId)
-                    }
-                    onUpdate={handleUpdateComment}
-                    onDelete={handleDeleteComment}
-                  />
-                ))}
-              </ul>
-            ) : commentsError ? null : (
-              <div className="comment-empty">
-                <EmptyCommentIcon size={76} />
-                <p className="comment-empty-text">
-                  아직 댓글이 없어요,
-                  <br />
-                  지금 댓글을 달아보세요!
-                </p>
-              </div>
-            )}
+          <ul className="comment-list">
+            {comments.map((comment) => (
+              <CommentItem
+                key={comment.id}
+                comment={comment}
+                canManage={
+                  currentUserId !== undefined &&
+                  Boolean(comment.writer) &&
+                  getItemId(comment.writer) === currentUserId
+                }
+                onUpdate={handleUpdateComment}
+                onDelete={handleDeleteComment}
+              />
+            ))}
+          </ul>
+        )}
 
-            {commentsError && (
-              <p className="state-message error-message" role="alert">
-                {commentsError}
-              </p>
-            )}
+        {commentsQuery.isFetchNextPageError && (
+          <p className="state-message error-message" role="alert">
+            댓글을 더 불러오지 못했어요. 다시 시도해주세요.
+          </p>
+        )}
 
-            {hasNext && (
-              <div className="comment-more">
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-small"
-                  onClick={handleLoadMoreComments}
-                  disabled={loadingMore}
-                >
-                  {loadingMore ? '불러오는 중...' : '더보기'}
-                </button>
-              </div>
-            )}
-          </>
+        {commentsQuery.hasNextPage && (
+          <div className="comment-more">
+            <button
+              type="button"
+              className="btn btn-secondary btn-small"
+              onClick={() => commentsQuery.fetchNextPage()}
+              disabled={commentsQuery.isFetchingNextPage}
+            >
+              {commentsQuery.isFetchingNextPage ? '불러오는 중...' : '더보기'}
+            </button>
+          </div>
         )}
       </section>
 
